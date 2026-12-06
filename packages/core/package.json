@@ -55,6 +55,7 @@
     "./shimmer.css": "./dist/components/shimmer.css",
     "./skeleton.css": "./dist/components/skeleton.css",
     "./slider.css": "./dist/components/slider.css",
+    "./stretch-link.css": "./dist/components/stretch-link.css",
     "./submenu.css": "./dist/components/submenu.css",
     "./switch.css": "./dist/components/switch.css",
     "./tab-links.css": "./dist/components/tab-links.css",
@@ -69,6 +70,7 @@
     "./toggle.css": "./dist/components/toggle.css",
     "./tooltip.css": "./dist/components/tooltip.css",
     "./tree-view.css": "./dist/components/tree-view.css",
+    "./window.css": "./dist/components/window.css",
     "./elements": "./dist/elements.js"
   },
   "style": "./dist/ui.css",

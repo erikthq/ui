@@ -67,38 +67,53 @@ article[role="status"] {
   }
 
   &.primary {
+    --fill: var(--ui-primary-100);
     color: var(--ui-primary);
   }
 
   &.constructive {
+    --fill: var(--ui-constructive-100);
     color: var(--ui-constructive);
   }
 
   &.destructive {
+    --fill: var(--ui-destructive-100);
     color: var(--ui-destructive);
   }
 
   &.color1 {
+    --fill: var(--ui-color1-100);
     color: var(--ui-color1-600);
   }
 
   &.color2 {
+    --fill: var(--ui-color2-100);
     color: var(--ui-color2-600);
   }
 
   &.color3 {
+    --fill: var(--ui-color3-100);
     color: var(--ui-color3-600);
   }
 
   &.color4 {
+    --fill: var(--ui-color4-100);
     color: var(--ui-color4-600);
   }
 
   &.color5 {
+    --fill: var(--ui-color5-100);
     color: var(--ui-color5-600);
   }
 
   &.color6 {
+    --fill: var(--ui-color6-100);
     color: var(--ui-color6-600);
+  }
+
+  /* fills the background with the -100 step of the alert's color, set by the color classes above */
+  &.filled {
+    --border-color: transparent;
+    background-color: var(--fill, var(--ui-neutral-100));
   }
 }

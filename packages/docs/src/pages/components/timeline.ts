@@ -35,8 +35,8 @@ export async function TimelinePage(path: string) {
           </div>
           <p>
             An ordered list turned into a vertical track of events. Each item
-            gets a dot and a connector down to the next one, so the line stops
-            at the last item on its own.
+            gets a dot, and one line runs from the first dot to the last. When
+            you add an item, the line grows down to it.
           </p>
         </hgroup>
 

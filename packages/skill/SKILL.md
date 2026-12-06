@@ -151,7 +151,7 @@ Each rule links to a file with incorrect and correct code.
 | One-time code | `<span class="otp"><input maxlength="6" /></span>` |  |
 | Slider | `<input type="range">` |  |
 | Surface | `<article class="card">`. Variants: `secondary`, `tertiary`, `transparent` | Any boxed area: login card, pricing tier, stat tile, sidebar panel |
-| Callout | `<article role="status">` or `role="alert"`. Colors: `primary`, `constructive`, `destructive`, `color1` to `color6` | Inline form errors, info banners, the body of a toast |
+| Callout | `<article role="status">` or `role="alert"`. Colors: `primary`, `constructive`, `destructive`, `color1` to `color6`. Add `filled` for a tinted background | Inline form errors, info banners, the body of a toast |
 | Status label | `<span class="badge">` with the same color classes, plus `outlined` | Counts, "New" tags, plan names, role labels |
 | Empty state | `<section class="empty">` | Any centered block of icon + heading + text + actions: login and signup cards, success screens, onboarding steps, 404 pages |
 | Loading | `aria-busy` (spinner), `.skeleton` (placeholder), `.shimmer` (text that is working), `<progress>` (`.round` for a ring) |  |
@@ -174,6 +174,8 @@ Each rule links to a file with incorrect and correct code.
 | Toast | `<div popover class="toast">` |  |
 | Tooltip | `data-tooltip` + `aria-label` |  |
 | Heading with subtitle | `<hgroup>` with a heading and a `<p>` (heading group) | Card titles, form titles, page headers |
+| Clickable card or row | `class="stretch-link"` on the element, with one `<a>` inside | Card links, list rows |
+| App window frame | `<div class="window">` adds a title bar only. Title with `data-title`. Style the content yourself | Terminal commands, screenshots, code demos |
 | Keyboard shortcut | `<kbd>` | Shortcut hints in menus, buttons and search inputs |
 | Article text | `.prose`, `<hgroup>`, `<blockquote>` |  |
 | Chat messages | `ol.chat`: one `<li>` per turn, one `<p>` per bubble, `li.sent` for the current user, `p.typing` for the typing dots | Support chats, AI assistants, comment threads |

@@ -1,0 +1,49 @@
+/* window */
+/*
+ * Window chrome: a title bar with three window dots, drawn by ::before.
+ * The content inside is not styled. Set data-title to show a title in the bar.
+ * The box only gets round corners and a thin edge, so the bar looks like a window.
+ */
+.window {
+  --window-bar-height: 2.25rem;
+  --window-dot-size: 0.75rem;
+  --window-red: var(--ui-destructive);
+  --window-green: var(--ui-constructive);
+  /* halfway between red and green in oklch is yellow */
+  --window-yellow: color-mix(in oklch, var(--ui-destructive), var(--ui-constructive));
+
+  overflow: clip;
+  border-radius: var(--ui-rounded-3);
+  /* an outline paints above the content, so the content never covers the edge */
+  outline: 1px solid var(--border-color, var(--ui-neutral-200));
+  outline-offset: -1px;
+
+  &::before {
+    content: "";
+    display: block;
+    height: var(--window-bar-height);
+    padding-inline: calc(var(--window-dot-size) * 6);
+    border-block-end: 1px solid var(--border-color, var(--ui-neutral-200));
+    background:
+      radial-gradient(circle closest-side, var(--window-red) 92%, transparent)
+        calc(var(--window-dot-size) * 1.1667) 50% / var(--window-dot-size) var(--window-dot-size) no-repeat,
+      radial-gradient(circle closest-side, var(--window-yellow) 92%, transparent)
+        calc(var(--window-dot-size) * 2.8333) 50% / var(--window-dot-size) var(--window-dot-size) no-repeat,
+      radial-gradient(circle closest-side, var(--window-green) 92%, transparent)
+        calc(var(--window-dot-size) * 4.5) 50% / var(--window-dot-size) var(--window-dot-size) no-repeat,
+      var(--ui-neutral-100);
+
+    font-size: 0.8125rem;
+    line-height: var(--window-bar-height);
+    text-align: center;
+    color: var(--ui-neutral-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+
+  &[data-title]::before {
+    content: attr(data-title);
+  }
+}

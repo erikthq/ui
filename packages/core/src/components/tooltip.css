@@ -90,9 +90,11 @@
       border-end-start-radius: 2px;
     }
 
+    /* hover waits for --ui-tooltip-delay. The delay is only on the way in, so the tooltip hides at once */
     &:hover::before,
     &:hover::after {
       opacity: 1;
+      transition-delay: var(--ui-tooltip-delay, 200ms);
     }
 
     &:focus-visible::before,

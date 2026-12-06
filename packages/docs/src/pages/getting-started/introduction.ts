@@ -60,7 +60,7 @@ export async function IntroPage(path: string) {
         <p>Install the package:</p>
       </div>
       <div class="example">
-        <div class="code-block terminal">
+        <div class="code-block window">
           ${raw(await highlight(`npm install @erikt/ui`, 80, "bash"))}
         </div>
       </div>
@@ -125,7 +125,7 @@ export async function IntroPage(path: string) {
         </p>
       </div>
       <div class="example">
-        <div class="code-block terminal">
+        <div class="code-block window">
           ${raw(await highlight(`npx @erikt/ui docs`, 80, "bash"))}
         </div>
       </div>

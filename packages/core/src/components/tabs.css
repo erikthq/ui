@@ -21,6 +21,7 @@
 
   [role="tablist"] {
     position: relative;
+
     display: flex;
     width: fit-content;
 
@@ -29,6 +30,11 @@
 
     anchor-name: --hovered-link;
     anchor-scope: --hovered-link;
+
+    /* keeps the inner z-index inside. Not while a tooltip inside shows, so it can rise above the page */
+    &:not(:has([data-tooltip][aria-label]:is(:hover, :focus-visible))) {
+      isolation: isolate;
+    }
 
     @media (width < 600px) {
       font-size: 16px;

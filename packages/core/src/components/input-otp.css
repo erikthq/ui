@@ -1,15 +1,73 @@
 /* input-otp */
 @import "./text-field.css";
 
+/*
+ * One native input, drawn as separate boxes.
+ * - letter-spacing puts each character in its own box. This needs characters of
+ *   equal width, so digits work, and letters need a monospace font.
+ * - A mask that repeats sideways cuts the input into rounded boxes with gaps.
+ *   The mask is built from gradients, so the corners follow --otp-radius.
+ * - The mask also cuts away the outline, so the wrapper draws the focus ring
+ *   with the same mask, a little bigger.
+ * - The input is two boxes wider than the wrapper, so the text cursor always has
+ *   room and the text never scrolls.
+ */
 .otp {
   --otp-length: 6;
   --otp-cell-size: 2.75rem;
+  --otp-gap: var(--ui-spacing-2);
+  --otp-radius: var(--ui-rounded-2);
+  --otp-ring: 2px;
+
+  /* one box plus one gap: the distance from one box to the next */
+  --_tile: calc(var(--otp-cell-size) + var(--otp-gap));
 
   display: inline-block;
-  overflow: hidden;
   vertical-align: middle;
-  width: calc((var(--otp-length) + 0) * var(--otp-cell-size));
-  height: var(--otp-cell-size);
+
+  /* on the wrapper, not the input, so em-based tokens are the same size in both */
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  overflow: clip;
+  padding: var(--otp-ring);
+  width: calc(var(--otp-length) * var(--_tile) - var(--otp-gap) + var(--otp-ring) * 2);
+  height: calc(var(--otp-cell-size) + var(--otp-ring) * 2);
+
+  background-color: transparent;
+  transition: background-color 100ms;
+
+  /* the ring boxes: one ring width bigger on every side than the boxes of the input */
+  --_w: calc(var(--otp-cell-size) + var(--otp-ring) * 2);
+  --_r: min(calc(var(--otp-radius) + var(--otp-ring)), var(--_w) / 2);
+
+  /*
+   * One rounded box in each tile, from 7 gradient layers:
+   * a tall bar, 4 corner circles, and a wide bar made from two layers that intersect.
+   * Declared here and on the input, so each one uses its own --_w and --_r.
+   */
+  &,
+  & > input {
+    --_shape:
+      linear-gradient(to right, transparent var(--_r), #000 var(--_r) calc(var(--_w) - var(--_r)), transparent 0),
+      radial-gradient(circle var(--_r) at var(--_r) var(--_r), #000 calc(100% - 0.5px), transparent),
+      radial-gradient(circle var(--_r) at calc(var(--_w) - var(--_r)) var(--_r), #000 calc(100% - 0.5px), transparent),
+      radial-gradient(circle var(--_r) at var(--_r) calc(100% - var(--_r)), #000 calc(100% - 0.5px), transparent),
+      radial-gradient(circle var(--_r) at calc(var(--_w) - var(--_r)) calc(100% - var(--_r)), #000 calc(100% - 0.5px), transparent),
+      linear-gradient(to right, #000 var(--_w), transparent 0),
+      linear-gradient(to bottom, transparent var(--_r), #000 var(--_r) calc(100% - var(--_r)), transparent 0);
+
+    mask-image: var(--_shape);
+    mask-size: var(--_tile) 100%;
+    mask-repeat: repeat-x;
+    mask-position: 0 0;
+    mask-composite: add, add, add, add, add, intersect, add;
+  }
+
+  &:has(> input:focus-visible) {
+    background-color: var(--ui-primary);
+  }
 
   &:has(> input[maxlength="1"]) {
     --otp-length: 1;
@@ -51,33 +109,34 @@
     --otp-length: 10;
   }
 
-  text-overflow: clip;
-
   /* The doubled class beats text-field's input[type="text"] in any load order */
   &.otp > input {
-    width: calc((var(--otp-length) + 2) * var(--otp-cell-size));
+    --_w: var(--otp-cell-size);
+    --_r: min(var(--otp-radius), var(--_w) / 2);
+
+    display: block;
+    width: calc((var(--otp-length) + 2) * var(--_tile));
     height: var(--otp-cell-size);
+    margin: 0;
+    padding: 0;
+    /* centers the first character in the first box */
+    padding-inline-start: calc((var(--otp-cell-size) - 1ch) / 2);
+    border-radius: 0;
+    box-shadow: none;
 
     background-color: var(--ui-neutral-100);
-    /* mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='22' fill='black'/%3E%3C/svg%3E");
-    mask-repeat: repeat-x;
-    mask-size: var(--otp-cell-size) 100%;
-    mask-position: left center; */
 
-    /* float: left;
-    unicode-bidi: bidi-override;
-    direction: rtl; */
+    font: inherit;
+    /* beats text-field's 16px on small screens, which would change the em size */
+    font-size: inherit;
+    /* moves each next character one box further */
+    letter-spacing: calc(var(--_tile) - 0.95ch);
 
-    font-variant-numeric: tabular-nums;
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: calc(var(--otp-cell-size) - 1ch);
-
-    transition: outline-color 100ms;
+    transition: background-color 100ms;
 
     &:focus-visible {
-      outline: 2px solid var(--ui-primary);
-      outline-offset: 2px;
+      box-shadow: none;
+      outline: none;
     }
 
     &:disabled {

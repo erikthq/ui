@@ -1,0 +1,38 @@
+/* stretch-link */
+/*
+ * Makes a whole element clickable through the link inside it.
+ * The link's ::after covers the element, so a click anywhere follows the link.
+ * Buttons, inputs and other controls inside sit above it and still work.
+ * Use one link. More links would each cover the whole element.
+ */
+:where(.stretch-link) {
+  position: relative;
+
+  /* keeps the inner z-index inside. Not while a tooltip inside shows, so it can rise above the page */
+  &:not(:has([data-tooltip][aria-label]:is(:hover, :focus-visible))) {
+    isolation: isolate;
+  }
+
+  /* the link's own focus ring would only circle its text, so ring the whole element */
+  &:has(a[href]:focus-visible) {
+    outline: 2px solid var(--ui-neutral-950);
+    outline-offset: 2px;
+  }
+
+  :where(a[href]) {
+    &:focus-visible {
+      outline: none;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  :where(button, input, select, textarea, summary, label, [tabindex]:not([tabindex="-1"])) {
+    position: relative;
+    z-index: 1;
+  }
+}

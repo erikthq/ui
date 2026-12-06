@@ -9,6 +9,7 @@ const toc = [
   { id: "standalone", label: "Standalone" },
   { id: "default", label: "Default" },
   { id: "colors", label: "Colors" },
+  { id: "filled", label: "Filled" },
   { id: "with-action", label: "With action" },
   { id: "with-list", label: "With list" },
   { id: "dismissible", label: "Dismissible" },
@@ -129,6 +130,56 @@ export async function AlertPage(path: string) {
     Our services will be unavailable on Sunday, March 15th from 2:00 AM to
     6:00 AM UTC for scheduled maintenance.
   </p>
+</article>`),
+          )}
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="filled">Filled</h2>
+        <p>
+          Add <code>filled</code> to fill the background with a light step of
+          the alert's color. A <code>destructive</code> alert gets
+          <code>--ui-destructive-100</code>. An alert with no color gets
+          <code>--ui-neutral-100</code>.
+        </p>
+      </div>
+      <div class="example">
+        <div class="preview preview-padded" style="width:100%;gap:1rem">
+          <article role="alert" class="filled" style="width:100%">
+            ${raw(icon("info-circle"))}
+            <strong>New version available</strong>
+            <p>Reload the page to get the latest features.</p>
+          </article>
+          <article role="alert" class="constructive filled" style="width:100%">
+            ${raw(icon("circle-check"))}
+            <strong>Payment received</strong>
+            <p>We sent a receipt to your email.</p>
+          </article>
+          <article role="alert" class="destructive filled" style="width:100%">
+            ${raw(icon("alert-circle"))}
+            <strong>Payment failed</strong>
+            <p>Your card was declined. Try another card.</p>
+          </article>
+        </div>
+        <div class="code-block">
+          ${raw(
+            await highlight(`<article role="alert" class="filled">
+  <svg><!-- icon --></svg>
+  <strong>New version available</strong>
+  <p>Reload the page to get the latest features.</p>
+</article>
+
+<article role="alert" class="constructive filled">
+  <svg><!-- icon --></svg>
+  <strong>Payment received</strong>
+  <p>We sent a receipt to your email.</p>
+</article>
+
+<article role="alert" class="destructive filled">
+  <svg><!-- icon --></svg>
+  <strong>Payment failed</strong>
+  <p>Your card was declined. Try another card.</p>
 </article>`),
           )}
         </div>
@@ -300,6 +351,7 @@ export async function AlertPage(path: string) {
 
       ${apiReference([
         { type: "Color", values: [".primary", ".constructive", ".destructive", ".color1", ".color2", ".color3", ".color4", ".color5", ".color6"], description: "Tints the icon and title" },
+        { type: "Filled", values: [".filled"], description: "Fills the background with the -100 step of the alert's color" },
       ])}
     `,
   });

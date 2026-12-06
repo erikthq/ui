@@ -8,6 +8,7 @@ const toc = [
   { id: "standalone", label: "Standalone" },
   { id: "default", label: "Default" },
   { id: "placement", label: "Placement" },
+  { id: "delay", label: "Delay" },
   { id: "api-reference", label: "API reference" },
 ];
 
@@ -93,8 +94,34 @@ export async function TooltipPage(path: string) {
         </div>
       </div>
 
+      <div class="prose">
+        <h2 id="delay">Delay</h2>
+        <p>
+          A tooltip shows after the pointer stays on it for 200ms. It shows at
+          once on keyboard focus. Set <code>--ui-tooltip-delay</code> to change
+          the delay.
+        </p>
+      </div>
+      <div class="example">
+        <div class="preview" style="gap:1rem">
+          <button class="outlined" data-tooltip aria-label="After 200ms">Default</button>
+          <button class="outlined" data-tooltip aria-label="After 600ms" style="--ui-tooltip-delay: 600ms">Slow</button>
+          <button class="outlined" data-tooltip aria-label="At once" style="--ui-tooltip-delay: 0ms">No delay</button>
+        </div>
+        <div class="code-block">
+          ${raw(
+            await highlight(
+              `<button data-tooltip aria-label="After 200ms">Default</button>
+<button data-tooltip aria-label="After 600ms" style="--ui-tooltip-delay: 600ms">Slow</button>
+<button data-tooltip aria-label="At once" style="--ui-tooltip-delay: 0ms">No delay</button>`,
+            ),
+          )}
+        </div>
+      </div>
+
       ${apiReference([
         { type: "Placement", values: ['[data-tooltip="top"]', '[data-tooltip="bottom"]', '[data-tooltip="left"]', '[data-tooltip="right"]'], description: "Side the tooltip shows on. Defaults to top" },
+        { type: "Delay", values: ["--ui-tooltip-delay"], description: "Time on hover before the tooltip shows. Defaults to 200ms" },
       ])}
     `,
   });

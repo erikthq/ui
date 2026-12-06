@@ -29,8 +29,8 @@ export async function InputOtpPage(path: string) {
           <p>
             A one-time passcode input using a single native
             <code>&lt;input&gt;</code>, wrapped in
-            <code>&lt;span class="otp"&gt;</code> so it can be cropped to
-            look like separate boxes.
+            <code>&lt;span class="otp"&gt;</code>. A mask cuts it into
+            separate rounded boxes.
           </p>
         </hgroup>
 
@@ -53,11 +53,13 @@ export async function InputOtpPage(path: string) {
           their own, and a screen reader announces one text field.
         </p>
         <p>
-          The wrapper only clips overflow. The input is rendered one cell wider
-          than the wrapper, so the text cursor always has room and never scrolls
-          the field. The tradeoff is that CSS can't count typed characters, so
-          the focus ring covers the whole input instead of the box being
-          filled.
+          Letter spacing puts each character in its own box, and a mask that
+          repeats sideways cuts the input into boxes with gaps. The mask also
+          cuts away the normal focus ring, so the wrapper draws a ring around
+          each box with a second mask. CSS can't count typed characters, so
+          all boxes get the ring together. The text cursor shows which box is
+          next. Characters must all have the same width: digits work, and
+          letters need a monospace font.
         </p>
 
         <h2 id="standalone">Standalone</h2>
@@ -149,8 +151,9 @@ export async function InputOtpPage(path: string) {
       <div class="prose">
         <h2 id="placeholder">Placeholder</h2>
         <p>
-          A <code>placeholder</code> of dashes or dots reads naturally as
-          empty boxes, since the same letter spacing applies to it.
+          A <code>placeholder</code> gets the same letter spacing, so it
+          fills the boxes too. Use digits, like <code>000000</code>. Dots and
+          dashes have a different width and drift out of their boxes.
         </p>
       </div>
       <div class="example">
@@ -259,6 +262,9 @@ export async function InputOtpPage(path: string) {
         { type: "Length", values: ["[maxlength]"], description: "Sets the number of boxes, from 1 to 10" },
         { type: "Box count", values: ["--otp-length: 6"], description: "Overrides the number of boxes" },
         { type: "Box size", values: ["--otp-cell-size: 2.75rem"], description: "Width and height of each box" },
+        { type: "Gap", values: ["--otp-gap: var(--ui-spacing-2)"], description: "Space between the boxes" },
+        { type: "Corners", values: ["--otp-radius: var(--ui-rounded-2)"], description: "Corner radius of each box" },
+        { type: "Focus ring", values: ["--otp-ring: 2px"], description: "Width of the ring around each box on focus" },
         { type: "Disabled", values: ["[disabled]"], description: "Fades the input" },
       ])}
     `,

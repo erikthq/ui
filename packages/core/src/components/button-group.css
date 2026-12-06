@@ -3,11 +3,17 @@
 
 fieldset[role="group"]:not(.color-swatch) {
   display: inline-flex;
+
   align-items: stretch;
   padding: 0;
   vertical-align: bottom;
   border: none;
   /* background: var(--ui-background-color); */
+
+  /* keeps the inner z-index inside. Not while a tooltip inside shows, so it can rise above the page */
+  &:not(:has([data-tooltip][aria-label]:is(:hover, :focus-visible))) {
+    isolation: isolate;
+  }
 
   & > *:not(.field) {
     position: relative;

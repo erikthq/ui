@@ -16,16 +16,55 @@
   flex-direction: column;
   gap: var(--ui-timeline-gap);
 
+  position: relative;
+  anchor-scope: --ui-timeline-first, --ui-timeline-last;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc((var(--ui-timeline-dot) - var(--ui-timeline-line)) / 2);
+    top: calc(anchor(--ui-timeline-first top) + 1lh / 2);
+    bottom: calc(anchor(--ui-timeline-last top) - 1lh / 2);
+
+    width: var(--ui-timeline-line);
+    background-color: var(--ui-neutral-200);
+    transition:
+      top var(--ease-glide-5),
+      bottom var(--ease-glide-5);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
   > li {
     position: relative;
+
     list-style: none;
     padding-inline-start: calc(var(--ui-timeline-dot) + var(--ui-spacing-4));
     color: var(--ui-text-color);
 
-    animation: --ui-timeline-ring var(--ease-glide-4);
+    animation: --ui-timeline-ring var(--ease-glide-5);
 
-    /* The dot. It paints over the connector, so the line can run behind it. */
-    &::before {
+    &:first-child {
+      anchor-name: --ui-timeline-first;
+    }
+
+    &:last-child {
+      anchor-name: --ui-timeline-last;
+    }
+
+    &:only-child {
+      anchor-name: --ui-timeline-first, --ui-timeline-last;
+    }
+
+    /* keeps the inner z-index inside. Not while a tooltip inside shows, so it can rise above the page */
+    &:not(:has([data-tooltip][aria-label]:is(:hover, :focus-visible))) {
+      isolation: isolate;
+    }
+
+    /* The dot. Its fill covers the line, so the line can run behind it. */
+    &::after {
       content: "";
       position: absolute;
       z-index: 1;
@@ -38,45 +77,55 @@
       border: var(--ui-timeline-ring) solid var(--ui-timeline-color);
       background-color: Canvas;
 
-      transition: background-color var(--ease-glide-4);
+      transition:
+        opacity var(--ease-glide-5),
+        scale var(--ease-snap-5);
     }
 
-    &[aria-busy]:not([aria-busy="false"])::before {
-      border: none;
-      border-radius: 0;
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset-inline-start: 0;
+      inset-block-start: calc((1lh - var(--ui-timeline-dot)) / 2);
+
+      width: var(--ui-timeline-dot);
+      aspect-ratio: 1;
       background-color: var(--ui-timeline-color);
       mask-image: var(--ui-loading);
       mask-size: 100%;
       mask-repeat: no-repeat;
+
+      opacity: 0;
+      scale: 0.5;
+      transition:
+        opacity var(--ease-glide-5),
+        scale var(--ease-snap-5);
     }
 
-    /*
-      The connector runs from this dot's centre to the next one, so it reaches
-      past the item's own box by the gap plus half a line. Every item draws one
-      and the last one collapses it to nothing, rather than the last one going
-      without. A pseudo element that stops matching is removed outright, and a
-      removed element cannot transition. One that is only zero high can.
-    */
-    &::after {
-      content: "";
-      position: absolute;
-      inset-inline-start: calc((var(--ui-timeline-dot) - var(--ui-timeline-line)) / 2);
-      inset-block-start: calc(1lh / 2);
+    &[aria-busy]:not([aria-busy="false"]) {
+      &::after {
+        opacity: 0;
+        scale: 0.5;
+      }
 
-      width: var(--ui-timeline-line);
-      height: calc(100% + var(--ui-timeline-gap));
-      background-color: var(--ui-neutral-200);
-      transition: height var(--ease-glide-5);
+      &::before {
+        opacity: 1;
+        scale: 1;
+      }
     }
 
-    &:last-child::after {
-      height: 0;
+    @media (prefers-reduced-motion: reduce) {
+      &::before,
+      &::after {
+        transition: none;
+      }
     }
   }
 
   /* Fill the whole track, or single items to show how far a process got. */
-  &[data-filled] > li::before,
-  > li[data-filled]::before {
+  &[data-filled] > li::after,
+  > li[data-filled]::after {
     background-color: var(--ui-timeline-color);
   }
 

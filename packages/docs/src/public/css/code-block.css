@@ -68,27 +68,12 @@
   color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
-/* Terminal: a window title bar with traffic lights, for commands to run in a shell */
-.code-block.terminal {
-  --terminal-bar-height: 2.25rem;
-  --terminal-red: oklch(0.68 0.19 25);
-  --terminal-yellow: oklch(0.83 0.15 85);
-  --terminal-green: oklch(0.75 0.19 145);
+/* Terminal: a code block with the library's .window bar, for commands to run in a shell */
+.code-block.window {
+  --border-color: var(--border);
   background: var(--ui-neutral-50);
 
-  &::before {
-    content: "";
-    display: block;
-    height: var(--terminal-bar-height);
-    border-bottom: 1px solid var(--border);
-    background:
-      radial-gradient(circle closest-side, var(--terminal-red) 92%, transparent) 0.875rem 50% / 0.75rem 0.75rem no-repeat,
-      radial-gradient(circle closest-side, var(--terminal-yellow) 92%, transparent) 2.125rem 50% / 0.75rem 0.75rem no-repeat,
-      radial-gradient(circle closest-side, var(--terminal-green) 92%, transparent) 3.375rem 50% / 0.75rem 0.75rem no-repeat,
-      var(--ui-neutral-100);
-  }
-
   .code-copy-btn {
-    top: calc(var(--terminal-bar-height) + 0.5rem);
+    top: calc(var(--window-bar-height) + 0.5rem);
   }
 }

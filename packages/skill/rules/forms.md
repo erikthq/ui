@@ -227,7 +227,7 @@ For selectable tags, wrap the input and a badge:
 
 ## Select and datalist
 
-A plain `<select>` is styled. In browsers that support `appearance: base-select`, add a `<button>` with `<selectedcontent>` for the custom picker.
+A plain `<select>` is styled, and in browsers that support `appearance: base-select` its picker is styled too. The `<button>` with `<selectedcontent>` is optional. Add it to use the outlined button as the trigger, with a rotating chevron.
 
 ```html
 <select>

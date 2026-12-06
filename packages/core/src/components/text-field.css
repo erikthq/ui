@@ -67,9 +67,15 @@ input[type="search"]::-webkit-search-cancel-button {
 /* Input with leading/trailing adornments (svg, kbd, button, etc.) */
 label:not(.toggle):has(> [data-prefix], > [data-suffix]) {
   display: grid;
+
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
   cursor: text;
+
+  /* keeps the inner z-index inside. Not while a tooltip inside shows, so it can rise above the page */
+  &:not(:has([data-tooltip][aria-label]:is(:hover, :focus-visible))) {
+    isolation: isolate;
+  }
 
   /* Input spans all columns as the full-width background */
   > input:is([type="text"], [type="email"], [type="search"], [type="password"], [type="number"], [type="tel"], [type="url"], :not([type])) {
@@ -156,8 +162,14 @@ label:not(.toggle):not(:has(> [data-prefix], > [data-suffix])):has(> input[aria-
 label:not(.toggle):not(:has(> [data-prefix], > [data-suffix])):has(> input[aria-busy]:not([aria-busy="false"])) {
   display: grid;
   grid-template-columns: auto 1fr;
+
   align-items: center;
   cursor: text;
+
+  /* keeps the inner z-index inside. Not while a tooltip inside shows, so it can rise above the page */
+  &:not(:has([data-tooltip][aria-label]:is(:hover, :focus-visible))) {
+    isolation: isolate;
+  }
 
   &::before {
     content: "";

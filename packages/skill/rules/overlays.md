@@ -258,6 +258,8 @@ Add `data-tooltip` and `aria-label` to the trigger. The label text is the toolti
 
 Set the side with `data-tooltip="bottom"`, `"left"` or `"right"`. The default is top. Tooltips don't work on `<input>`, `<select>` or `<textarea>`.
 
+A tooltip shows after 200ms of hover, and at once on keyboard focus. Change the delay with `--ui-tooltip-delay`.
+
 ---
 
 ## Toast

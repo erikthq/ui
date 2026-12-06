@@ -66,15 +66,52 @@ button,
     margin-left: auto;
   }
 
-  &[aria-busy]:not([aria-busy="false"]):before {
+  /* loading spinner. It is always there but hidden, so it can animate in and out.
+     Tooltip buttons are skipped, because the tooltip uses ::before */
+  &:not([data-tooltip][aria-label])::before {
     content: "";
-    display: inline-block;
+    display: none;
+    width: 0;
+    height: 1rem;
+    margin-inline-end: -0.5em; /* cancels the flex gap while hidden */
+    opacity: 0;
+    scale: 0.5;
     background-color: currentColor;
     mask-image: var(--ui-loading);
     mask-size: 1rem;
+    mask-position: center;
+    mask-repeat: no-repeat;
+
+    transition-property: display, width, margin-inline-end, opacity, scale;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-glide);
+    transition-behavior: allow-discrete;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &[aria-busy]:not([aria-busy="false"])::before {
+    content: "";
+    display: inline-block;
     width: 1rem;
     height: 1rem;
+    margin-inline-end: 0;
+    opacity: 1;
+    scale: 1;
+    background-color: currentColor;
+    mask-image: var(--ui-loading);
+    mask-size: 1rem;
+    mask-position: center;
     mask-repeat: no-repeat;
+
+    @starting-style {
+      width: 0;
+      margin-inline-end: -0.5em;
+      opacity: 0;
+      scale: 0.5;
+    }
   }
 
   &[popovertarget]:has(+ [popover]:popover-open) {

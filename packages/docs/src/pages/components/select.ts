@@ -8,6 +8,7 @@ import { apiReference } from "../../components/api-reference";
 const toc = [
   { id: "standalone", label: "Standalone" },
   { id: "default", label: "Default" },
+  { id: "without-button", label: "Without button" },
   { id: "disabled", label: "Disabled" },
   { id: "with-separator", label: "With separator" },
   { id: "with-groups", label: "With groups" },
@@ -51,6 +52,9 @@ export async function SelectPage(path: string) {
           The <code>&lt;button&gt;</code> and
           <code>&lt;selectedcontent&gt;</code> children are only used by
           supporting browsers; others ignore them and render the native control.
+          They are optional. Without a <code>&lt;button&gt;</code>, the
+          <code>&lt;select&gt;</code> itself is the trigger, and the picker is
+          still styled.
         </p>
 
         <h2 id="standalone">Standalone</h2>
@@ -84,6 +88,35 @@ export async function SelectPage(path: string) {
     <selectedcontent></selectedcontent>
     <svg><!-- chevron-down --></svg>
   </button>
+  <option>Apple</option>
+  <option>Banana</option>
+  <option>Cherry</option>
+  <option>Mango</option>
+</select>`),
+          )}
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="without-button">Without button</h2>
+        <p>
+          Leave out the <code>&lt;button&gt;</code> to style the
+          <code>&lt;select&gt;</code> directly. The picker still opens as a
+          styled popover in supporting browsers.
+        </p>
+      </div>
+      <div class="example">
+        <div class="preview">
+          <select>
+            <option>Apple</option>
+            <option>Banana</option>
+            <option>Cherry</option>
+            <option>Mango</option>
+          </select>
+        </div>
+        <div class="code-block">
+          ${raw(
+            await highlight(`<select>
   <option>Apple</option>
   <option>Banana</option>
   <option>Cherry</option>

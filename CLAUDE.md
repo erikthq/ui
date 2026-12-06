@@ -118,7 +118,7 @@ export async function MyPage(path: string) {
 - `<div class="preview">` — renders the live component
 - `<div class="preview preview-padded">` — left-aligned, column layout
 - `<div class="code-block">` — syntax-highlighted code (use `highlight()`)
-- `<div class="code-block terminal">` — a code block styled as a terminal window, for shell commands (use `highlight(code, 80, "bash")`)
+- `<div class="code-block window">` — a code block in the library's `.window`, for shell commands (use `highlight(code, 80, "bash")`)
 - `highlight(code, lang?)` — Shiki syntax highlighter, defaults to HTML
 
 ## Generated files

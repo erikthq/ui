@@ -69,4 +69,6 @@
 @import "./components/text.css" layer(ui);
 @import "./components/shadow.css" layer(ui);
 @import "./components/flow.css" layer(ui);
+@import "./components/window.css" layer(ui);
+@import "./components/stretch-link.css" layer(ui);
 

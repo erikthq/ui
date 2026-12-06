@@ -297,12 +297,11 @@ export const components: {
     path: "/components/heading-group",
     description: "Heading with a subtitle or tagline.",
   },
-  // {
-  //   label: "Input OTP",
-  //   path: "/components/input-otp",
-  //   description: "One-time passcode input styled as separate boxes.",
-  //   badge: "WIP",
-  // },
+  {
+    label: "Input OTP",
+    path: "/components/input-otp",
+    description: "One-time passcode input styled as separate boxes.",
+  },
   {
     label: "Kbd",
     path: "/components/kbd",
@@ -389,6 +388,11 @@ export const components: {
     description: "Range input for selecting a numeric value.",
   },
   {
+    label: "Stretch Link",
+    path: "/components/stretch-link",
+    description: "Makes a whole card or row clickable through one link.",
+  },
+  {
     label: "Submenu",
     path: "/components/submenu",
     description: "Nested popover menus for hierarchical navigation.",
@@ -463,6 +467,11 @@ export const components: {
     label: "Tree View",
     path: "/components/tree-view",
     description: "Nested file or folder hierarchy with disclosures.",
+  },
+  {
+    label: "Window",
+    path: "/components/window",
+    description: "Box with a title bar and window dots, for code or screenshots.",
   },
 ];
 

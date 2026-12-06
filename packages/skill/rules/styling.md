@@ -346,7 +346,7 @@ Some components read their own variables. Set them on the element, not on `:root
 | Marquee | `--marquee-duration` |
 | Expander | `--lines` (lines shown when closed) |
 | Color swatch | `--swatch-color` |
-| Input OTP | `--otp-length` (set from `maxlength` on its own) |
+| Input OTP | `--otp-length` (set from `maxlength` on its own), `--otp-cell-size`, `--otp-gap`, `--otp-radius`, `--otp-ring` |
 | Prose | `--ui-typography-spacing` |
 
 ---

@@ -10,6 +10,7 @@
 @scope (.tab-links) to (.tab-links .tab-links) {
   :scope {
     --bg: var(--ui-neutral-200);
+
     --bg-active: var(--ui-neutral-50);
     --fg: var(--ui-neutral-800);
     --fg-hover: var(--ui-neutral-950);
@@ -29,6 +30,11 @@
 
     anchor-name: --ui-active-tab-link;
     anchor-scope: --ui-active-tab-link;
+
+    /* keeps the inner z-index inside. Not while a tooltip inside shows, so it can rise above the page */
+    &:not(:has([data-tooltip][aria-label]:is(:hover, :focus-visible))) {
+      isolation: isolate;
+    }
 
     > a[aria-current]:not([aria-current="false"]) {
       anchor-name: --ui-active-tab-link;
