@@ -134,7 +134,7 @@ export async function SidebarPage(path: string) {
                   <button class="ghost">
                     ${raw(icon("layout-grid"))} Design Engineering
                   </button>
-                  <button class="ghost square" popovertarget="sidebar-de-menu">
+                  <button class="ghost square" popovertarget="sidebar-de-menu" aria-label="More">
                     ${raw(icon("dots"))}
                   </button>
                   <div id="sidebar-de-menu" popover data-placement="right top">
@@ -160,7 +160,7 @@ export async function SidebarPage(path: string) {
                   <button class="ghost">
                     ${raw(icon("trending-up"))} Sales &amp; Marketing
                   </button>
-                  <button class="ghost square" popovertarget="sidebar-sm-menu">
+                  <button class="ghost square" popovertarget="sidebar-sm-menu" aria-label="More">
                     ${raw(icon("dots"))}
                   </button>
                   <div id="sidebar-sm-menu" popover data-placement="right top">
@@ -185,7 +185,7 @@ export async function SidebarPage(path: string) {
                 <li>
                   <button class="ghost">${raw(icon("plane"))} Travel</button>
                   <button
-                    class="ghost square"
+                    class="ghost square" aria-label="More"
                     popovertarget="sidebar-travel-menu"
                   >
                     ${raw(icon("dots"))}
@@ -408,7 +408,7 @@ export async function SidebarPage(path: string) {
         <li><small>Projects</small></li>
         <li>
           <button class="ghost"><svg><!-- layout-grid --></svg> Design Engineering</button>
-          <button class="ghost square" popovertarget="de-menu"><svg><!-- dots --></svg></button>
+          <button class="ghost square" aria-label="More" popovertarget="de-menu"><svg><!-- dots --></svg></button>
           <div id="de-menu" popover data-placement="right top">
             <menu>
               <li><button class="ghost"><svg><!-- eye --></svg> View</button></li>
@@ -420,7 +420,7 @@ export async function SidebarPage(path: string) {
         </li>
         <li>
           <button class="ghost"><svg><!-- trending-up --></svg> Sales &amp; Marketing</button>
-          <button class="ghost square" popovertarget="sm-menu"><svg><!-- dots --></svg></button>
+          <button class="ghost square" aria-label="More" popovertarget="sm-menu"><svg><!-- dots --></svg></button>
           <div id="sm-menu" popover data-placement="right top">
             <menu>
               <li><button class="ghost"><svg><!-- eye --></svg> View</button></li>
@@ -432,7 +432,7 @@ export async function SidebarPage(path: string) {
         </li>
         <li>
           <button class="ghost"><svg><!-- plane --></svg> Travel</button>
-          <button class="ghost square" popovertarget="travel-menu"><svg><!-- dots --></svg></button>
+          <button class="ghost square" aria-label="More" popovertarget="travel-menu"><svg><!-- dots --></svg></button>
           <div id="travel-menu" popover data-placement="right top">
             <menu>
               <li><button class="ghost"><svg><!-- eye --></svg> View</button></li>

@@ -10,8 +10,6 @@ const distDir = resolve(__dirname, "dist");
 const dest = resolve(distDir, "ui.css");
 const componentsSrc = resolve(__dirname, "src/components");
 const componentsDist = resolve(distDir, "components");
-const elementsSrc = resolve(__dirname, "src/elements.js");
-const elementsDest = resolve(distDir, "elements.js");
 const watchMode = process.argv.includes("--watch");
 
 // Load lightningcss from Vite's own dependencies — no extra install needed
@@ -115,21 +113,114 @@ async function writeExports(files) {
     "./tokens.css": "./dist/tokens.css",
     ...components,
     "./elements": "./dist/elements.js",
+    "./behaviors": "./dist/behaviors.js",
+    "./agent": "./dist/agent.js",
+    "./check": "./dist/check.js",
+    "./manifest.json": "./dist/manifest.json",
   };
 
   const after = JSON.stringify(pkg, null, 2) + "\n";
   if (after !== before) await writeFile(pkgPath, after);
 }
 
-async function buildElements() {
-  await copyFile(elementsSrc, elementsDest);
-  console.log("  dist/elements.js written");
+// The JavaScript modules ship as they are, with no bundling
+const scripts = ["elements.js", "behaviors.js", "agent.js", "check.js", "html.js"];
+
+async function buildScripts() {
+  await Promise.all(scripts.map((f) => copyFile(resolve(__dirname, "src", f), resolve(distDir, f))));
+  console.log(`  dist/${scripts.join(", dist/")} written`);
+}
+
+// What each component file styles: elements, classes, attributes and custom properties.
+// The docs build adds labels, descriptions and the API reference to this file
+async function cssFacts(file) {
+  const css = await readFile(resolve(componentsSrc, file), "utf8");
+  const elements = new Set();
+  const classes = new Map();
+  const attributes = new Map();
+  const defines = new Set();
+  const reads = new Set();
+
+  // A class used with a tag in every compound selector, like `article.card`, needs that tag.
+  // `*` marks a class that also works on its own
+  const walk = (selector) => {
+    let compound = [];
+    const flush = () => {
+      const tags = compound.filter((p) => p.type === "type").map((p) => p.name);
+      for (const p of compound) {
+        if (p.type !== "class") continue;
+        if (!classes.has(p.name)) classes.set(p.name, new Set());
+        for (const t of tags.length ? tags : ["*"]) classes.get(p.name).add(t);
+      }
+      compound = [];
+    };
+    for (const part of selector) {
+      if (part.type === "combinator") flush();
+      else compound.push(part);
+      if (part.type === "type") elements.add(part.name);
+      else if (part.type === "attribute") {
+        if (!attributes.has(part.name)) attributes.set(part.name, new Set());
+        attributes.get(part.name).add(part.operation?.value ?? "*");
+      } else if (part.selectors) part.selectors.forEach(walk);
+    }
+    flush();
+  };
+
+  // Nesting is flattened first, so every selector is complete
+  const { code: flat } = lcTransform({
+    filename: file,
+    code: Buffer.from(css.replace(/^@import .+;\n?/gm, "")),
+    targets: { chrome: 100 << 16 },
+  });
+
+  lcTransform({
+    filename: file,
+    code: flat,
+    visitor: {
+      Selector: walk,
+      Variable: (v) => void (v.name.ident.startsWith("--lightningcss-") || reads.add(v.name.ident)),
+      Declaration: { custom: (d) => void (d.name?.startsWith("--") && defines.add(d.name)) },
+    },
+  });
+
+  const sorted = (set) => [...set].sort();
+  return {
+    css: `@erikt/ui/${file}`,
+    imports: [...css.matchAll(/^@import "\.\/(.+?)\.css";/gm)].map((m) => m[1]),
+    elements: sorted(elements),
+    classes: Object.fromEntries([...classes].sort().map(([name, tags]) => [name, tags.has("*") ? ["*"] : sorted(tags)])),
+    attributes: Object.fromEntries([...attributes].sort().map(([name, values]) => [name, sorted(values)])),
+    variables: { defines: sorted(defines), reads: sorted(reads).filter((v) => !defines.has(v)) },
+  };
+}
+
+// Every --ui-* and --ease-* token with its value as written in the source
+async function tokenFacts() {
+  const tokens = {};
+  for (const f of ["tokens", "colors", "easings", "shadows"]) {
+    const css = (await readFile(resolve(__dirname, "src", f + ".css"), "utf8")).replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [, name, value] of css.matchAll(/(--(?:ui|ease)-[\w-]+)\s*:\s*([^;]+);/g)) tokens[name] ??= value.replace(/\s+/g, " ").trim();
+  }
+  return tokens;
+}
+
+async function buildManifest() {
+  const files = (await readdir(componentsSrc)).filter((f) => f.endsWith(".css")).sort();
+  const { version } = JSON.parse(await readFile(resolve(__dirname, "package.json"), "utf8"));
+  const components = {};
+  for (const f of files) components[basename(f, ".css")] = await cssFacts(f);
+
+  const manifest = { $schema: "./manifest.schema.json", name: "@erikt/ui", version, tokens: await tokenFacts(), components };
+  await writeFile(resolve(distDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  await copyFile(resolve(__dirname, "src/manifest.schema.json"), resolve(distDir, "manifest.schema.json"));
+  console.log(`  dist/manifest.json written (${files.length} components)`);
 }
 
 await mkdir(distDir, { recursive: true });
 await buildCss();
 await buildComponents();
-await buildElements();
+await buildScripts();
+await buildManifest();
 
 if (watchMode) {
   const srcDir = resolve(__dirname, "src");
@@ -139,8 +230,9 @@ if (watchMode) {
     if (event.filename?.endsWith(".css")) {
       await buildCss();
       await buildComponents();
-    } else if (event.filename === "elements.js") {
-      await buildElements();
+      await buildManifest();
+    } else if (scripts.includes(event.filename)) {
+      await buildScripts();
     }
   }
 }

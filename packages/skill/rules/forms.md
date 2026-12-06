@@ -240,7 +240,28 @@ A plain `<select>` is styled, and in browsers that support `appearance: base-sel
 </select>
 ```
 
-For a searchable list with free text, use `<input list>` + `<datalist>`. Don't build a custom combobox unless the user asks.
+For a searchable list with free text, use `<input list>` + `<datalist>`.
+
+For a searchable list styled like a menu, use `.combobox`. It needs `@erikt/ui/behaviors`, which opens it, filters it, handles the keys and adds the ARIA. Write no event handlers and no `anchor-name`.
+
+```html
+<label class="field">
+  <span>Fruit</span>
+  <div class="combobox">
+    <input type="search" placeholder="Search..." />
+    <div popover>
+      <menu>
+        <li><button class="ghost">Apple</button></li>
+        <li><button class="ghost" value="banana">Banana</button></li>
+      </menu>
+    </div>
+  </div>
+</label>
+```
+
+Picking an option sets the input's value (the option's `value` attribute, or its text) and fires `input` and `change`. To fill the list yourself, like from a server, add `data-filter="none"` to `.combobox`.
+
+A checkbox that starts indeterminate takes `data-indeterminate` when behaviors is loaded. Otherwise set `checkbox.indeterminate = true` in JavaScript.
 
 ---
 

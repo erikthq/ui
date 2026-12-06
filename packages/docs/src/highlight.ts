@@ -4,7 +4,7 @@ import { HtmlEscapedString } from "hono/utils/html";
 
 const highlighterPromise = createHighlighter({
   themes: ["github-light", "github-dark"],
-  langs: ["html", "js", "css", "bash"],
+  langs: ["html", "js", "css", "bash", "json"],
 });
 
 export async function highlight(
@@ -14,7 +14,7 @@ export async function highlight(
 ): Promise<string> {
   // prettier has no shell-script parser, so bash code is passed through unformatted
   const parser =
-    lang === "html" ? "html" : lang === "css" ? "css" : lang === "bash" ? null : "babel";
+    lang === "html" ? "html" : lang === "css" ? "css" : lang === "json" ? "json" : lang === "bash" ? null : "babel";
   const formatted = parser
     ? await format(await code, {
         parser,

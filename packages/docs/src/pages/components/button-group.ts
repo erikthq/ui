@@ -143,7 +143,7 @@ export async function ButtonGroupPage(path: string) {
       <div class="example">
         <div class="preview">
           <fieldset role="group" style="width:320px">
-            <input type="text" placeholder="Search..." />
+            <input type="text" placeholder="Search..." aria-label="Search" />
             <button class="ghost square" aria-label="Search" data-tooltip>
               ${raw(icon("search"))}
             </button>
@@ -152,7 +152,7 @@ export async function ButtonGroupPage(path: string) {
         <div class="code-block">
           ${raw(
             await highlight(`<fieldset role="group">
-  <input type="text" placeholder="Search..." />
+  <input type="text" placeholder="Search..." aria-label="Search" />
   <button class="ghost square" aria-label="Search" data-tooltip>
     …
   </button>
@@ -167,7 +167,7 @@ export async function ButtonGroupPage(path: string) {
       <div class="example">
         <div class="preview">
           <fieldset role="group">
-            <input type="number" value="8" min="0" style="width:4rem" />
+            <input type="number" aria-label="Quantity" value="8" min="0" style="width:4rem" />
             <button
               class="ghost square"
               aria-label="Decrement"
@@ -189,7 +189,7 @@ export async function ButtonGroupPage(path: string) {
         <div class="code-block">
           ${raw(
             await highlight(`<fieldset role="group">
-  <input type="number" value="8" min="0" style="width:4rem" />
+  <input type="number" aria-label="Quantity" value="8" min="0" style="width:4rem" />
   <button class="ghost square" aria-label="Decrement" data-tooltip
     onclick="this.closest('fieldset').firstElementChild.stepDown()">
     −

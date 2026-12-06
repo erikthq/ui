@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -11,6 +11,10 @@ const toc = [
   { id: "with-label", label: "With label" },
   { id: "disabled", label: "Disabled" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Disabled", values: ["[disabled]"], description: "Fades the switch and blocks input" },
 ];
 
 export async function SwitchPage(path: string) {
@@ -50,10 +54,10 @@ export async function SwitchPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <input type="checkbox" class="switch" />
+          <input type="checkbox" class="switch" aria-label="Notifications" />
         </div>
         <div class="code-block">
-          ${raw(await highlight(`<input type="checkbox" class="switch" />`))}
+          ${raw(await highlight(`<input type="checkbox" class="switch" aria-label="Notifications" />`))}
         </div>
       </div>
 
@@ -62,11 +66,11 @@ export async function SwitchPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <input type="checkbox" class="switch" checked />
+          <input type="checkbox" class="switch" aria-label="Notifications" checked />
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<input type="checkbox" class="switch" checked />`),
+            await highlight(`<input type="checkbox" class="switch" aria-label="Notifications" checked />`),
           )}
         </div>
       </div>
@@ -111,20 +115,18 @@ export async function SwitchPage(path: string) {
       </div>
       <div class="example">
         <div class="preview" style="gap:0.75rem">
-          <input type="checkbox" class="switch" disabled />
-          <input type="checkbox" class="switch" disabled checked />
+          <input type="checkbox" class="switch" aria-label="Notifications" disabled />
+          <input type="checkbox" class="switch" aria-label="Notifications" disabled checked />
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<input type="checkbox" class="switch" disabled />
-<input type="checkbox" class="switch" disabled checked />`),
+            await highlight(`<input type="checkbox" class="switch" aria-label="Notifications" disabled />
+<input type="checkbox" class="switch" aria-label="Notifications" disabled checked />`),
           )}
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Disabled", values: ["[disabled]"], description: "Fades the switch and blocks input" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

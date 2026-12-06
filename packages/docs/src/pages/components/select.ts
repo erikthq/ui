@@ -3,7 +3,7 @@ import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
 import { icon } from "../../icon";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -16,6 +16,10 @@ const toc = [
 ];
 
 const chevron = icon("chevron-down", { size: 14 });
+
+export const api: ApiRow[] = [
+  { type: "Disabled", values: ["[disabled]"], description: "Fades the select and blocks input" },
+];
 
 export async function SelectPage(path: string) {
   return Layout({
@@ -70,7 +74,7 @@ export async function SelectPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <select>
+          <select aria-label="Fruit">
             <button>
               <selectedcontent></selectedcontent>
               ${raw(chevron)}
@@ -83,7 +87,7 @@ export async function SelectPage(path: string) {
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<select>
+            await highlight(`<select aria-label="Fruit">
   <button>
     <selectedcontent></selectedcontent>
     <svg><!-- chevron-down --></svg>
@@ -107,7 +111,7 @@ export async function SelectPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <select>
+          <select aria-label="Fruit">
             <option>Apple</option>
             <option>Banana</option>
             <option>Cherry</option>
@@ -116,7 +120,7 @@ export async function SelectPage(path: string) {
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<select>
+            await highlight(`<select aria-label="Fruit">
   <option>Apple</option>
   <option>Banana</option>
   <option>Cherry</option>
@@ -131,7 +135,7 @@ export async function SelectPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <select disabled>
+          <select aria-label="Fruit" disabled>
             <button>
               <selectedcontent></selectedcontent>
               ${raw(chevron)}
@@ -141,7 +145,7 @@ export async function SelectPage(path: string) {
           </select>
         </div>
         <div class="code-block">
-          ${raw(await highlight(`<select disabled>...</select>`))}
+          ${raw(await highlight(`<select aria-label="Fruit" disabled>...</select>`))}
         </div>
       </div>
 
@@ -154,7 +158,7 @@ export async function SelectPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <select>
+          <select aria-label="Fruit">
             <button>
               <selectedcontent></selectedcontent>
               ${raw(chevron)}
@@ -168,7 +172,7 @@ export async function SelectPage(path: string) {
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<select>
+            await highlight(`<select aria-label="Fruit">
   <button>
     <selectedcontent></selectedcontent>
     <svg><!-- chevron-down --></svg>
@@ -192,7 +196,7 @@ export async function SelectPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <select>
+          <select aria-label="Fruit">
             <button>
               <selectedcontent></selectedcontent>
               ${raw(chevron)}
@@ -211,7 +215,7 @@ export async function SelectPage(path: string) {
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<select>
+            await highlight(`<select aria-label="Fruit">
   <button>
     <selectedcontent></selectedcontent>
     <svg><!-- chevron-down --></svg>
@@ -231,9 +235,7 @@ export async function SelectPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Disabled", values: ["[disabled]"], description: "Fades the select and blocks input" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

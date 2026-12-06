@@ -53,7 +53,7 @@ export async function DatalistPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <input type="text" list="datalist-fruits" placeholder="Search fruits..." />
+          <input type="text" aria-label="Fruit" list="datalist-fruits" placeholder="Search fruits..." />
           <datalist id="datalist-fruits">
             <option value="Apple"></option>
             <option value="Banana"></option>
@@ -64,7 +64,7 @@ export async function DatalistPage(path: string) {
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<input type="text" list="fruits" placeholder="Search fruits...">
+            await highlight(`<input type="text" aria-label="Fruit" list="fruits" placeholder="Search fruits...">
 
 <datalist id="fruits">
   <option value="Apple">

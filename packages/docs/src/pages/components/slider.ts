@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -10,6 +10,10 @@ const toc = [
   { id: "step", label: "Step" },
   { id: "disabled", label: "Disabled" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Disabled", values: ["[disabled]"], description: "Fades the slider and blocks input" },
 ];
 
 export async function SliderPage(path: string) {
@@ -43,10 +47,10 @@ export async function SliderPage(path: string) {
       </div>
       <div class="example">
         <div class="preview" style="width:100%;padding-inline:2rem">
-          <input type="range" style="width:100%;" />
+          <input type="range" aria-label="Volume" style="width:100%;" />
         </div>
         <div class="code-block">
-          ${raw(await highlight(`<input type="range" />`))}
+          ${raw(await highlight(`<input type="range" aria-label="Volume" />`))}
         </div>
       </div>
 
@@ -57,13 +61,13 @@ export async function SliderPage(path: string) {
       <div class="example">
         <div class="preview" style="width:100%;padding-inline:2rem">
           <input
-            type="range"
+            type="range" aria-label="Volume"
             step="25"
             style="width:100%;"
           />
         </div>
         <div class="code-block">
-          ${raw(await highlight(`<input type="range" step="25" />`))}
+          ${raw(await highlight(`<input type="range" aria-label="Volume" step="25" />`))}
         </div>
       </div>
 
@@ -72,16 +76,14 @@ export async function SliderPage(path: string) {
       </div>
       <div class="example">
         <div class="preview" style="width:100%;padding-inline:2rem">
-          <input type="range" style="width:100%;" disabled />
+          <input type="range" aria-label="Volume" style="width:100%;" disabled />
         </div>
         <div class="code-block">
-          ${raw(await highlight(`<input type="range" disabled />`))}
+          ${raw(await highlight(`<input type="range" aria-label="Volume" disabled />`))}
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Disabled", values: ["[disabled]"], description: "Fades the slider and blocks input" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

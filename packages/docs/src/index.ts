@@ -83,6 +83,13 @@ import { TabLinksPage } from './pages/components/tab-links'
 import { EasingsPage } from './pages/getting-started/easings'
 import { ShadowsPage } from './pages/getting-started/shadows'
 import { LlmsPage } from './pages/llms'
+import { ManifestData } from './pages/manifest'
+import { BehaviorsPage } from './pages/utilities/behaviors'
+import { FocusgroupPage } from './pages/utilities/focusgroup'
+import { KeyboardShortcutsPage } from './pages/utilities/keyboard-shortcuts'
+import { ColorSchemePage } from './pages/utilities/color-scheme'
+import { AgentBridgePage } from './pages/utilities/agent-bridge'
+import { AgentsPage } from './pages/getting-started/agents'
 import { SkillsPage } from './pages/getting-started/skills'
 import { RelativeTimePage } from './pages/utilities/relative-time'
 import { CopyToClipboardPage } from './pages/utilities/copy-to-clipboard'
@@ -90,6 +97,20 @@ import { CopyToClipboardPage } from './pages/utilities/copy-to-clipboard'
 const app = new Hono()
 
 app.use('/public/*', serveStatic({ root: './src' }))
+
+// The dev server's copy of the .md pages that scripts/generate.mjs writes:
+// /components/button.md is /components/button as Markdown
+app.use('*', async (c, next) => {
+  if (!c.req.path.endsWith('.md')) return next()
+  const page = await app.fetch(new Request(new URL(c.req.path.slice(0, -3), c.req.url)))
+  if (!page.ok) return next()
+  // @ts-ignore: a plain JavaScript module with no types
+  const { toMarkdown } = await import('../scripts/markdown.mjs')
+  const origin = new URL(c.req.url).origin
+  return c.body(toMarkdown(await page.text(), { base: origin, url: origin + c.req.path.slice(0, -3) }), 200, {
+    'content-type': 'text/markdown; charset=utf-8',
+  })
+})
 
 app.get('/', (c) => c.html(HomePage(c.req.path)))
 app.get('/getting-started/introduction', (c) => c.html(IntroPage(c.req.path)))
@@ -177,6 +198,13 @@ app.get('/getting-started/easings', (c) => c.html(EasingsPage(c.req.path)))
 app.get('/getting-started/shadows', (c) => c.html(ShadowsPage(c.req.path)))
 app.get('/typography', (c) => c.html(TypographyPage(c.req.path)))
 app.get('/llms.txt', (c) => c.text(LlmsPage()))
+app.get('/manifest.json', (c) => c.body(JSON.stringify(ManifestData(), null, 2) + '\n', 200, { 'Content-Type': 'application/json; charset=utf-8' }))
+app.get('/getting-started/agents', (c) => c.html(AgentsPage(c.req.path)))
+app.get('/utilities/behaviors', (c) => c.html(BehaviorsPage(c.req.path)))
+app.get('/utilities/focusgroup', (c) => c.html(FocusgroupPage(c.req.path)))
+app.get('/utilities/keyboard-shortcuts', (c) => c.html(KeyboardShortcutsPage(c.req.path)))
+app.get('/utilities/color-scheme', (c) => c.html(ColorSchemePage(c.req.path)))
+app.get('/utilities/agent-bridge', (c) => c.html(AgentBridgePage(c.req.path)))
 app.get('/getting-started/skills', (c) => c.html(SkillsPage(c.req.path)))
 app.get('/utilities/relative-time', (c) => c.html(RelativeTimePage(c.req.path)))
 app.get('/utilities/copy-to-clipboard', (c) => c.html(CopyToClipboardPage(c.req.path)))

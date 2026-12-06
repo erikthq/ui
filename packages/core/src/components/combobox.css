@@ -10,6 +10,11 @@
     width: 100%;
   }
 
+  /* The option the arrow keys are on. Focus stays in the input (behaviors.js) */
+  > [popover] [aria-selected="true"] {
+    background-color: var(--ui-neutral-100);
+  }
+
   > [popover] > menu:not(:has(li:not([hidden])))::after {
     content: "No results";
     display: block;

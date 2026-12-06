@@ -1,4 +1,4 @@
-import { cp, rm } from "node:fs/promises";
+import { cp, copyFile, rm } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,3 +13,14 @@ await cp(docsSrc, docsDest, {
   filter: (src) => ![".server", ".DS_Store"].includes(basename(src)),
 });
 console.log("  dist/docs written");
+
+// The docs build adds labels, descriptions and API tables to the manifest the CSS build wrote
+await copyFile(resolve(docsDest, "manifest.json"), resolve(__dirname, "dist/manifest.json"));
+console.log("  dist/manifest.json updated from the docs");
+
+// The skill ships with the version it describes
+const skillSrc = resolve(__dirname, "../skill");
+const skillDest = resolve(__dirname, "dist/skill");
+await rm(skillDest, { recursive: true, force: true });
+await cp(skillSrc, skillDest, { recursive: true, filter: (src) => !["evals", ".DS_Store"].includes(basename(src)) });
+console.log("  dist/skill written");

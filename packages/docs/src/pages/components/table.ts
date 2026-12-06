@@ -3,7 +3,7 @@ import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
 import { icon } from "../../icon";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -14,6 +14,13 @@ const toc = [
   { id: "zebra", label: "Zebra" },
   { id: "align-left", label: "Align left" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Alignment", values: [".align-left"], description: "Left aligns the last column too" },
+  { type: "Stripes", values: [".zebra"], description: "Shades every other body row" },
+  { type: "Wrapping", values: [".nowrap"], description: "Keeps each cell on one line, so wide tables scroll" },
+  { type: "Columns", values: ["--cols: 2fr 1fr 1fr"], description: "Column widths, instead of equal columns" },
 ];
 
 export async function TablePage(path: string) {
@@ -278,7 +285,7 @@ export async function TablePage(path: string) {
                 <td>Engineer</td>
                 <td>Active</td>
                 <td>
-                  <button class="ghost square" popovertarget="table-actions-1" style="anchor-name:--table-actions-1">
+                  <button class="ghost square" aria-label="Actions for Alice" popovertarget="table-actions-1" style="anchor-name:--table-actions-1">
                     ${raw(icon("dots"))}
                   </button>
                   <div id="table-actions-1" popover style="position-anchor:--table-actions-1;top:anchor(bottom);right:anchor(right);left:unset;margin:0">
@@ -296,7 +303,7 @@ export async function TablePage(path: string) {
                 <td>Designer</td>
                 <td>Away</td>
                 <td>
-                  <button class="ghost square" popovertarget="table-actions-2" style="anchor-name:--table-actions-2">
+                  <button class="ghost square" aria-label="Actions for Bob" popovertarget="table-actions-2" style="anchor-name:--table-actions-2">
                     ${raw(icon("dots"))}
                   </button>
                   <div id="table-actions-2" popover style="position-anchor:--table-actions-2;top:anchor(bottom);right:anchor(right);left:unset;margin:0">
@@ -314,7 +321,7 @@ export async function TablePage(path: string) {
                 <td>Manager</td>
                 <td>Active</td>
                 <td>
-                  <button class="ghost square" popovertarget="table-actions-3" style="anchor-name:--table-actions-3">
+                  <button class="ghost square" aria-label="Actions for Carol" popovertarget="table-actions-3" style="anchor-name:--table-actions-3">
                     ${raw(icon("dots"))}
                   </button>
                   <div id="table-actions-3" popover style="position-anchor:--table-actions-3;top:anchor(bottom);right:anchor(right);left:unset;margin:0">
@@ -347,7 +354,7 @@ export async function TablePage(path: string) {
       <td>Engineer</td>
       <td>Active</td>
       <td>
-        <button class="ghost square" popovertarget="actions-1">
+        <button class="ghost square" aria-label="Actions for Alice" popovertarget="actions-1">
           <svg><!-- ellipsis icon --></svg>
         </button>
         <div id="actions-1" popover>
@@ -454,12 +461,7 @@ export async function TablePage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Alignment", values: [".align-left"], description: "Left aligns the last column too" },
-        { type: "Stripes", values: [".zebra"], description: "Shades every other body row" },
-        { type: "Wrapping", values: [".nowrap"], description: "Keeps each cell on one line, so wide tables scroll" },
-        { type: "Columns", values: ["--cols: 2fr 1fr 1fr"], description: "Column widths, instead of equal columns" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

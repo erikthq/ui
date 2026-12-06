@@ -37,7 +37,7 @@ export function MilestoneForm() {
           <div class="field">
             <span>Target amount</span>
             <label>
-              <input type="number" placeholder="15000" min="0" />
+              <input type="number" placeholder="15000" min="0" aria-label="Target amount" />
               ${raw(icon("currency-dollar", { attrs: "data-suffix" }))}
             </label>
           </div>

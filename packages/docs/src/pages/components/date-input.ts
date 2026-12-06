@@ -48,10 +48,10 @@ export async function DateInputPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <input type="date" />
+          <input type="date" aria-label="Date" />
         </div>
         <div class="code-block">
-          ${raw(await highlight(`<input type="date" />`))}
+          ${raw(await highlight(`<input type="date" aria-label="Date" />`))}
         </div>
       </div>
 
@@ -81,17 +81,17 @@ export async function DateInputPage(path: string) {
       </div>
       <div class="example">
         <div class="preview preview-padded">
-          <input type="time" />
-          <input type="datetime-local" />
-          <input type="month" />
-          <input type="week" />
+          <input type="time" aria-label="Time" />
+          <input type="datetime-local" aria-label="Date and time" />
+          <input type="month" aria-label="Month" />
+          <input type="week" aria-label="Week" />
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<input type="time" />
-<input type="datetime-local" />
-<input type="month" />
-<input type="week" />`),
+            await highlight(`<input type="time" aria-label="Time" />
+<input type="datetime-local" aria-label="Date and time" />
+<input type="month" aria-label="Month" />
+<input type="week" aria-label="Week" />`),
           )}
         </div>
       </div>

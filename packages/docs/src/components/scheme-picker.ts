@@ -7,7 +7,7 @@ export function SchemePicker(props?: { mobile: boolean }) {
       class="scheme-picker ${props?.mobile && "mobile-only"}"
       role="group"
       x-data="{ scheme: $persist('system') }"
-      x-init="$watch('scheme', () => { if (scheme !== 'system') { document.documentElement.style.colorScheme = scheme } else document.documentElement.style.removeProperty('color-scheme') })"
+      x-init="$watch('scheme', () => { if (scheme !== 'system') { document.documentElement.style.colorScheme = scheme; localStorage.setItem('ui-color-scheme', scheme) } else { document.documentElement.style.removeProperty('color-scheme'); localStorage.removeItem('ui-color-scheme') } })"
     >
       <label class="toggle square" aria-label="Light" data-tooltip="bottom">
         <input

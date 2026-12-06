@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -12,6 +12,10 @@ const toc = [
   { id: "transparent", label: "Transparent" },
   { id: "with-header-footer", label: "With header & footer" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Variant", values: [".secondary", ".tertiary", ".transparent"], description: "Changes the surface" },
 ];
 
 export async function CardPage(path: string) {
@@ -148,9 +152,7 @@ export async function CardPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Variant", values: [".secondary", ".tertiary", ".transparent"], description: "Changes the surface" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

@@ -86,6 +86,12 @@ export const sections: { label: string; path: string; description: string }[] =
       description:
         "Reference guide for AI-assisted development with @erikt/ui.",
     },
+    {
+      label: "AI Agents",
+      path: "/getting-started/agents",
+      description:
+        "Tools that let agents build, check and operate pages made with @erikt/ui.",
+    },
   ];
 
 export const blocks: { label: string; path: string; description: string }[] = [
@@ -135,7 +141,86 @@ export const utilities: { label: string; path: string; description: string }[] =
       description:
         "Copy text or an element's content to the clipboard from a CSS selector or a literal string.",
     },
+    {
+      label: "Behaviors",
+      path: "/utilities/behaviors",
+      description:
+        "One optional script for what HTML can't do yet: arrow keys, comboboxes, shortcuts, color scheme.",
+    },
+    {
+      label: "Focusgroup",
+      path: "/utilities/focusgroup",
+      description:
+        "Arrow keys move focus inside toolbars, tablists, menus and listboxes. A polyfill of the HTML attribute.",
+    },
+    {
+      label: "Keyboard Shortcuts",
+      path: "/utilities/keyboard-shortcuts",
+      description:
+        "aria-keyshortcuts on a button or field makes the shortcut press or focus it.",
+    },
+    {
+      label: "Color Scheme",
+      path: "/utilities/color-scheme",
+      description:
+        "Light, dark and system switch from radios or a select, and the choice is remembered.",
+    },
+    {
+      label: "Agent Bridge",
+      path: "/utilities/agent-bridge",
+      description:
+        "Lets an AI agent read and change the page through the DOM, without clicking.",
+    },
   ];
+
+// What @erikt/ui/behaviors turns on, and the attribute or selector that does it
+export const behaviors: {
+  name: string;
+  selector: string;
+  description: string;
+  path: string;
+}[] = [
+  {
+    name: "focusgroup",
+    selector: "[focusgroup]",
+    description:
+      "Arrow keys, Home and End move focus between the items, with one Tab stop. Polyfills the HTML attribute",
+    path: "/utilities/focusgroup",
+  },
+  {
+    name: "typeahead",
+    selector: '[focusgroup~="menu"], [focusgroup~="menubar"], [focusgroup~="listbox"]',
+    description: "Typing letters moves focus to the item that starts with them",
+    path: "/utilities/focusgroup#typeahead",
+  },
+  {
+    name: "combobox",
+    selector: ".combobox",
+    description:
+      "Opens on focus, filters as you type, arrow keys and Enter pick an option. Sets the ARIA and the anchor",
+    path: "/components/combobox",
+  },
+  {
+    name: "keyboard-shortcuts",
+    selector: "[aria-keyshortcuts]",
+    description:
+      "Pressing the shortcut clicks the element, or focuses it if it is a text field",
+    path: "/utilities/keyboard-shortcuts",
+  },
+  {
+    name: "color-scheme",
+    selector: '[name="color-scheme"]',
+    description:
+      'Radios or a select with values light, dark and system set the page\'s color-scheme and remember it',
+    path: "/utilities/color-scheme",
+  },
+  {
+    name: "indeterminate",
+    selector: "input[type=checkbox][data-indeterminate]",
+    description: "Starts the checkbox in the indeterminate state",
+    path: "/components/checkbox#indeterminate",
+  },
+];
 
 export const components: {
   label: string;
@@ -609,6 +694,8 @@ function head(
     </script>
 
     ${copyCode()}
+    <script type="module" src="${url("/behaviors.js")}"></script>
+    <script type="module" src="${url("/agent.js")}"></script>
   `;
 }
 

@@ -81,16 +81,16 @@ export async function RichtextEditorPage(path: string) {
             <!-- Formatting -->
             <fieldset role="group">
               <label class="toggle square" title="Bold">
-                <input type="checkbox" />${raw(icon("bold", { size: 14 }))}
+                <input type="checkbox" aria-label="Bold" />${raw(icon("bold", { size: 14 }))}
               </label>
               <label class="toggle square" title="Italic">
-                <input type="checkbox" />${raw(icon("italic", { size: 14 }))}
+                <input type="checkbox" aria-label="Italic" />${raw(icon("italic", { size: 14 }))}
               </label>
               <label class="toggle square" title="Underline">
-                <input type="checkbox" />${raw(icon("underline", { size: 14 }))}
+                <input type="checkbox" aria-label="Underline" />${raw(icon("underline", { size: 14 }))}
               </label>
               <label class="toggle square" title="Strikethrough">
-                <input type="checkbox" />${raw(
+                <input type="checkbox" aria-label="Strikethrough" />${raw(
                   icon("strikethrough", { size: 14 }),
                 )}
               </label>
@@ -168,7 +168,7 @@ export async function RichtextEditorPage(path: string) {
               </menu>
             </div>
 
-            <textarea style="margin-top:var(--ui-spacing-3)"></textarea>
+            <textarea aria-label="Text" style="margin-top:var(--ui-spacing-3)"></textarea>
           </section>
         </div>
         <div class="code-block">
@@ -190,10 +190,10 @@ export async function RichtextEditorPage(path: string) {
 
 <!-- Formatting toggles -->
 <fieldset role="group">
-  <label class="toggle square" title="Bold"><input type="checkbox" /><svg>...</svg></label>
-  <label class="toggle square" title="Italic"><input type="checkbox" /><svg>...</svg></label>
-  <label class="toggle square" title="Underline"><input type="checkbox" /><svg>...</svg></label>
-  <label class="toggle square" title="Strikethrough"><input type="checkbox" /><svg>...</svg></label>
+  <label class="toggle square" title="Bold"><input type="checkbox" aria-label="Bold" /><svg>...</svg></label>
+  <label class="toggle square" title="Italic"><input type="checkbox" aria-label="Italic" /><svg>...</svg></label>
+  <label class="toggle square" title="Underline"><input type="checkbox" aria-label="Underline" /><svg>...</svg></label>
+  <label class="toggle square" title="Strikethrough"><input type="checkbox" aria-label="Strikethrough" /><svg>...</svg></label>
 </fieldset>
 
 <!-- Insert -->
@@ -217,7 +217,7 @@ export async function RichtextEditorPage(path: string) {
   </menu>
 </div>
 
-<textarea></textarea>
+<textarea aria-label="Text"></textarea>
 
 <!-- Insert image dialog -->
 <dialog id="image-dialog" closedby="any">

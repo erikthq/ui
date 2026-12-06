@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 import { standaloneLink, titleActions } from "../../components/standalone";
 import { icon } from "../../icon";
 
@@ -9,6 +9,10 @@ const toc = [
   { id: "standalone", label: "Standalone" },
   { id: "default", label: "Default" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Focus target", values: ["[data-focus]"], description: "Moves this element's focus ring to the container" },
 ];
 
 export async function FocusGroupPage(path: string) {
@@ -59,7 +63,7 @@ export async function FocusGroupPage(path: string) {
               </button>
             </header>
             <textarea
-              data-focus
+              data-focus aria-label="Code"
               style="box-shadow:none;resize:none;font-family:monospace"
               rows="6"
               placeholder="console.log('Hello, world!');"
@@ -103,7 +107,7 @@ export async function FocusGroupPage(path: string) {
     <button class="ghost square" aria-label="Reload" data-tooltip><svg>...</svg></button>
     <button class="ghost square" aria-label="Copy" data-tooltip><svg>...</svg></button>
   </header>
-  <textarea data-focus rows="6" placeholder="console.log('Hello, world!');"></textarea>
+  <textarea data-focus aria-label="Code" rows="6" placeholder="console.log('Hello, world!');"></textarea>
   <footer>
     <span>Line 1, Column 1</span>
     <button>Run <svg>...</svg></button>
@@ -113,9 +117,7 @@ export async function FocusGroupPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Focus target", values: ["[data-focus]"], description: "Moves this element's focus ring to the container" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

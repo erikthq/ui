@@ -1,7 +1,9 @@
-const colorScheme = (localStorage.getItem("_x_scheme") ?? "system").replaceAll(
-  '"',
-  "",
-);
+// ui-color-scheme is shared with @erikt/ui/behaviors (the color scheme demo)
+const colorScheme = (
+  localStorage.getItem("ui-color-scheme") ??
+  localStorage.getItem("_x_scheme") ??
+  "system"
+).replaceAll('"', "");
 
 if (colorScheme !== "system") {
   document.documentElement.style.colorScheme = colorScheme;

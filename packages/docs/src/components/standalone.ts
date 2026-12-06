@@ -12,8 +12,8 @@ export function standaloneLink(name: string) {
   return highlight(`<link rel="stylesheet" href="${sourceUrl(name)}" />`);
 }
 
-// Previous component, view source and next component, in the sidebar's order.
-// Pages without a stylesheet of their own get no source link
+// The page as Markdown, view source, and previous and next component in the
+// sidebar's order. Pages without a stylesheet of their own get no source link
 export function titleActions(path: string, source?: string) {
   const i = components.findIndex((c) => c.path === path);
   // Pages missing from the sidebar (like Chart) get no previous/next
@@ -36,6 +36,14 @@ export function titleActions(path: string, source?: string) {
   };
 
   return html`<div class="flex gap-2">
+    <a
+      href="${url(path)}.md"
+      type="text/markdown"
+      class="button square secondary"
+      aria-label="View as Markdown"
+      data-tooltip="bottom"
+      >${raw(icon("markdown"))}</a
+    >
     ${source
       ? html`<a
           href="${sourceUrl(source)}"

@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -11,6 +11,14 @@ const toc = [
   { id: "disabled", label: "Disabled" },
   { id: "choice-card", label: "Choice card" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  {
+    type: "Disabled",
+    values: ["[disabled]"],
+    description: "Fades the radio and its label and blocks input",
+  },
 ];
 
 export async function RadioPage(path: string) {
@@ -42,13 +50,13 @@ export async function RadioPage(path: string) {
       </div>
       <div class="example">
         <div class="preview gap-2">
-          <input type="radio" name="bare" />
-          <input type="radio" name="bare" checked />
+          <input type="radio" name="bare" aria-label="Yes" />
+          <input type="radio" name="bare" aria-label="No" checked />
         </div>
         <div class="code-block">
           ${raw(
             await highlight(
-              `<input type="radio" name="group" />\n<input type="radio" name="group" checked />`,
+              `<input type="radio" name="group" aria-label="Yes" />\n<input type="radio" name="group" aria-label="No" checked />`,
             ),
           )}
         </div>
@@ -225,13 +233,7 @@ export async function RadioPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        {
-          type: "Disabled",
-          values: ["[disabled]"],
-          description: "Fades the radio and its label and blocks input",
-        },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

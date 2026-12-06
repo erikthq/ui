@@ -40,10 +40,10 @@ export async function ColorInputPage(path: string) {
       </div>
       <div class="example">
         <div class="preview">
-          <input type="color" value="#6366f1" />
+          <input type="color" aria-label="Brand color" value="#6366f1" />
         </div>
         <div class="code-block">
-          ${raw(await highlight(`<input type="color" value="#6366f1" />`))}
+          ${raw(await highlight(`<input type="color" aria-label="Brand color" value="#6366f1" />`))}
         </div>
       </div>
 

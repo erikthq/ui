@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 import { standaloneLink, titleActions } from "../../components/standalone";
 
 const toc = [
@@ -19,6 +19,10 @@ theming is a matter of overriding a handful of variables. Dark mode is
 handled automatically via color-scheme. Every component is built from
 semantic HTML and progressively enhanced with modern CSS features like
 :has(), @starting-style, the Popover API, and anchor positioning.`;
+
+export const api: ApiRow[] = [
+  { type: "Lines", values: ["--lines: 3"], description: "Number of lines shown while collapsed" },
+];
 
 export async function ExpanderPage(path: string) {
   return Layout({
@@ -102,9 +106,7 @@ export async function ExpanderPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Lines", values: ["--lines: 3"], description: "Number of lines shown while collapsed" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }
