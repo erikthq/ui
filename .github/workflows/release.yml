@@ -17,16 +17,9 @@ jobs:
         with:
           fetch-depth: 2
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: latest
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-          registry-url: https://registry.npmjs.org
-
+      # Runs before pnpm and Node are set up, on the runner's own Node. With no
+      # new version the setup steps are skipped, so setup-node's cleanup does
+      # not try to cache a pnpm store that was never made
       - name: Check if version changed
         id: version
         run: |
@@ -39,6 +32,18 @@ jobs:
           else
             echo "changed=false" >> $GITHUB_OUTPUT
           fi
+
+      - uses: pnpm/action-setup@v4
+        if: steps.version.outputs.changed == 'true'
+        with:
+          version: latest
+
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
 
       - name: Create release
         if: steps.version.outputs.changed == 'true'
