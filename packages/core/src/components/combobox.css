@@ -9,17 +9,20 @@
   > input {
     width: 100%;
   }
+}
 
-  /* The option the arrow keys are on. Focus stays in the input (behaviors.js) */
-  > [popover] [aria-selected="true"] {
-    background-color: var(--ui-neutral-100);
-  }
+/* The option the arrow keys are on. Focus stays in the input (behaviors.js).
+   A menu with role="listbox" is a combobox's list that is always on screen */
+.combobox > [popover] [aria-selected="true"],
+menu[role="listbox"] > li > [aria-selected="true"] {
+  background-color: var(--ui-neutral-100);
+}
 
-  > [popover] > menu:not(:has(li:not([hidden])))::after {
-    content: "No results";
-    display: block;
-    padding: var(--ui-spacing-2) var(--ui-spacing-3);
-    color: var(--ui-neutral-400);
-    text-align: center;
-  }
+.combobox > [popover] > menu:not(:has(li:not([hidden])))::after,
+menu[role="listbox"]:not(:has(li:not([hidden])))::after {
+  content: "No results";
+  display: block;
+  padding: var(--ui-spacing-2) var(--ui-spacing-3);
+  color: var(--ui-neutral-400);
+  text-align: center;
 }

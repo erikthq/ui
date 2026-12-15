@@ -1,9 +1,13 @@
-// ui-color-scheme is shared with @erikt/ui/behaviors (the color scheme demo)
-const colorScheme = (
-  localStorage.getItem("ui-color-scheme") ??
-  localStorage.getItem("_x_scheme") ??
-  "system"
-).replaceAll('"', "");
+// ui-color-scheme is the key @erikt/ui/behaviors reads and writes. The old
+// Alpine picker saved to _x_scheme, so a saved choice from it moves over once
+const oldScheme = localStorage.getItem("_x_scheme")?.replaceAll('"', "");
+if (oldScheme) {
+  if (!localStorage.getItem("ui-color-scheme") && oldScheme !== "system")
+    localStorage.setItem("ui-color-scheme", oldScheme);
+  localStorage.removeItem("_x_scheme");
+}
+
+const colorScheme = localStorage.getItem("ui-color-scheme") ?? "system";
 
 if (colorScheme !== "system") {
   document.documentElement.style.colorScheme = colorScheme;

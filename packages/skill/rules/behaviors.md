@@ -30,6 +30,7 @@ In an app, `import "@erikt/ui/behaviors";` once in the entry file.
 | `focusgroup="toolbar"` (or `tablist`, `radiogroup`, `listbox`, `menu`, `menubar`) | Arrow keys, Home and End move focus between the items. One Tab stop. A polyfill of the HTML attribute |
 | `focusgroup="menu"`, `"menubar"`, `"listbox"` | Typing letters jumps to the item that starts with them |
 | `.combobox` | Opens on focus, filters as you type, arrow keys and Enter pick an option |
+| `<input role="combobox" aria-controls="id">` + `<menu role="listbox" id="id">` | The same keys for a list that is always on screen, like search results or a command palette. Focus stays in the input. Link options navigate |
 | `aria-keyshortcuts="Control+K Meta+K"` | Pressing the shortcut clicks the element, or focuses it if it's a text field |
 | `name="color-scheme"` on radios or a select | Values `light`, `dark`, `system` set the page's color scheme and remember it |
 | `data-indeterminate` on a checkbox | Starts it indeterminate |
@@ -87,6 +88,8 @@ Shortcuts without Control, Meta or Alt are ignored while typing in a field.
   <label class="toggle square" aria-label="System" data-tooltip><input type="radio" name="color-scheme" value="system" /><svg><!-- monitor --></svg></label>
 </fieldset>
 ```
+
+More than one radio picker on a page (a header and a mobile menu): put each in its own `<form>`. Radios with the same name are one group per form, so without it only one picker shows a checked radio. A `<select>` needs no form.
 
 To avoid a flash of the wrong scheme, put this in `<head>`:
 

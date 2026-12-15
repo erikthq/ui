@@ -261,6 +261,16 @@ For a searchable list styled like a menu, use `.combobox`. It needs `@erikt/ui/b
 
 Picking an option sets the input's value (the option's `value` attribute, or its text) and fires `input` and `change`. To fill the list yourself, like from a server, add `data-filter="none"` to `.combobox`.
 
+When the list is always on screen (search results, a command palette), skip `.combobox`. Give the input `role="combobox"` and `aria-controls` with the id of a `<menu role="listbox">`, and give each option `role="option" tabindex="-1"`. Behaviors handles the keys and the highlight, and focus stays in the input. Put `data-filter="none"` on the menu to fill it yourself.
+
+```html
+<input type="search" role="combobox" aria-controls="commands" aria-expanded="true" aria-autocomplete="list" autocomplete="off" aria-label="Command" />
+<menu role="listbox" id="commands" aria-label="Commands">
+  <li><button class="ghost" role="option" tabindex="-1">New file</button></li>
+  <li><a class="button ghost" role="option" tabindex="-1" href="/settings">Settings</a></li>
+</menu>
+```
+
 A checkbox that starts indeterminate takes `data-indeterminate` when behaviors is loaded. Otherwise set `checkbox.indeterminate = true` in JavaScript.
 
 ---

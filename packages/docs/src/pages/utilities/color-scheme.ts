@@ -86,6 +86,15 @@ export async function ColorSchemePage(path: string) {
         <div class="preview">${raw(RADIOS)}</div>
         <div class="code-block">${raw(await highlight(RADIOS_CODE))}</div>
       </div>
+      <div class="prose">
+        <p>
+          More than one picker on a page, like one in the header and one in a
+          mobile menu? Put each in its own <code>&lt;form&gt;</code>. Radios
+          with the same name are one group per form, so without it only one
+          picker shows a checked radio. A <code>&lt;select&gt;</code> needs no
+          form.
+        </p>
+      </div>
 
       <div class="prose">
         <h2 id="select">Select</h2>

@@ -201,6 +201,13 @@ export const behaviors: {
     path: "/components/combobox",
   },
   {
+    name: "combobox-list",
+    selector: 'role="combobox" aria-controls',
+    description:
+      "On an input that names a listbox always on screen, like a search dialog's results. Arrow keys, Enter and the mouse move one highlight while focus stays in the input",
+    path: "/components/combobox#always-visible-list",
+  },
+  {
     name: "keyboard-shortcuts",
     selector: "[aria-keyshortcuts]",
     description:

@@ -9,6 +9,7 @@ const toc = [
   { id: "default", label: "Default" },
   { id: "in-a-field", label: "In a field" },
   { id: "reading-the-value", label: "Reading the value" },
+  { id: "always-visible-list", label: "Always-visible list" },
   { id: "api-reference", label: "API reference" },
 ];
 
@@ -17,6 +18,8 @@ export const api: ApiRow[] = [
   { type: "Own filtering", values: ['[data-filter="none"]'], description: "On .combobox. Behaviors stops filtering, so you can fill the list yourself" },
   { type: "Value", values: ["[value]"], description: "On an option. Used as the input's value instead of the option's text" },
   { type: "Active", values: ['[aria-selected="true"]'], description: "The option the arrow keys are on. Set by Behaviors" },
+  { type: "Always-visible list", values: ['role="combobox"', "aria-controls"], description: "On an input outside a .combobox. Names a listbox that stays on screen. Behaviors handles the keys" },
+  { type: "Listbox", values: ['menu[role="listbox"]'], description: "The always-visible list. Takes data-filter=\"none\" to fill it yourself" },
 ];
 
 export async function ComboboxPage(path: string) {
@@ -172,6 +175,62 @@ export async function ComboboxPage(path: string) {
     <menu></menu>
   </div>
 </div>`),
+          )}
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="always-visible-list">Always-visible list</h2>
+        <p>
+          A search dialog or a command palette shows its results all the
+          time, not in a popover. Give the input <code>role="combobox"</code>
+          and <code>aria-controls</code> with the id of a
+          <code>&lt;menu role="listbox"&gt;</code>. Behaviors then handles the
+          arrow keys, <kbd>Enter</kbd> and the mouse, and focus stays in the
+          input. A link option goes to its page. Other options set the input's
+          value.
+        </p>
+        <p>
+          The list filters as you type. To fill it yourself, add
+          <code>data-filter="none"</code> to the list. The docs search works
+          like this.
+        </p>
+      </div>
+      <div class="example">
+        <div class="preview preview-padded">
+          <input
+            type="search"
+            role="combobox"
+            aria-controls="combobox-inline-list"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            autocomplete="off"
+            aria-label="Command"
+            placeholder="Type a command..."
+          />
+          <menu role="listbox" id="combobox-inline-list" aria-label="Commands">
+            <li><button class="ghost" role="option" tabindex="-1">New file</button></li>
+            <li><button class="ghost" role="option" tabindex="-1">Open recent</button></li>
+            <li><button class="ghost" role="option" tabindex="-1">Save all</button></li>
+            <li><button class="ghost" role="option" tabindex="-1">Close window</button></li>
+          </menu>
+        </div>
+        <div class="code-block">
+          ${raw(
+            await highlight(`<input
+  type="search"
+  role="combobox"
+  aria-controls="commands"
+  aria-expanded="true"
+  aria-autocomplete="list"
+  autocomplete="off"
+  aria-label="Command"
+/>
+<menu role="listbox" id="commands" aria-label="Commands">
+  <li><button class="ghost" role="option" tabindex="-1">New file</button></li>
+  <li><button class="ghost" role="option" tabindex="-1">Open recent</button></li>
+  <li><a class="button ghost" role="option" tabindex="-1" href="/settings">Settings</a></li>
+</menu>`),
           )}
         </div>
       </div>

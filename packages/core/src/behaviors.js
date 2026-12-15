@@ -6,7 +6,8 @@
 // - focusgroup:          arrow keys move focus inside a toolbar, tablist, menu or listbox.
 //                        A polyfill of the HTML attribute. Browsers that have it use their own
 // - typeahead:           in a menu, menubar or listbox focusgroup, typing jumps to the item that starts with the text
-// - .combobox:           filters its list as you type, and the arrow keys pick an option
+// - .combobox:           filters its list as you type, and the arrow keys pick an option.
+//                        Also an input with role="combobox" whose aria-controls names a listbox
 // - aria-keyshortcuts:   pressing the shortcut clicks or focuses the element
 // - name="color-scheme": radios or a select that switch light, dark and system, and remember it
 // - data-indeterminate:  sets a checkbox's indeterminate state, which has no HTML attribute
@@ -209,26 +210,50 @@ function onTypeahead(event) {
 
 /* combobox --------------------------------------------------------------- */
 
+// Two shapes. A .combobox holds an input and a popover with the options.
+// An input with role="combobox" and aria-controls names a listbox that is
+// always on screen, like a search dialog's results. It has no popup, so it
+// never opens or closes. data-filter="none" goes on the listbox
 let comboboxCount = 0;
+let optionCount = 0;
 const wired = new WeakSet();
 let picking = false;
 
 function partsOf(input) {
   if (input?.localName !== "input") return null;
   const box = input.parentElement;
-  if (!box?.classList.contains("combobox")) return null;
-  const popup = [...box.children].find((c) => c.hasAttribute("popover"));
-  if (!popup) return null;
-  const list = popup.querySelector("menu, ul, ol, [role=listbox]") ?? popup;
-  return { box, input, popup, list };
+  if (box?.classList.contains("combobox")) {
+    const popup = [...box.children].find((c) => c.hasAttribute("popover"));
+    if (!popup) return null;
+    const list = popup.querySelector("menu, ul, ol, [role=listbox]") ?? popup;
+    return { box, input, popup, list };
+  }
+  if (input.getAttribute("role") !== "combobox") return null;
+  const list = doc.getElementById(input.getAttribute("aria-controls") ?? "");
+  if (list?.getAttribute("role") !== "listbox" || list.hasAttribute("popover")) return null;
+  return { box: null, input, popup: null, list };
+}
+
+// The combobox an option belongs to
+function partsOfOption(target) {
+  const option = target.closest?.('[role="option"]');
+  const list = option?.closest('[role="listbox"]');
+  if (!list) return null;
+  const box = list.closest(".combobox");
+  const input = box
+    ? [...box.children].find((c) => c.localName === "input")
+    : list.id && doc.querySelector(`input[role="combobox"][aria-controls="${CSS.escape(list.id)}"]`);
+  const parts = partsOf(input);
+  return parts?.list === list ? { parts, option } : null;
 }
 
 const optionsIn = (parts) => [...parts.list.querySelectorAll("button, a[href], [role=option]")].filter((o) => !o.closest("li[hidden], [hidden]"));
-const isOpen = (popup) => popup.matches(":popover-open");
+const isOpen = (parts) => !parts.popup || parts.popup.matches(":popover-open");
+const ownFiltering = (parts) => (parts.box ?? parts.list).dataset.filter === "none";
 
 function wireCombobox(parts) {
   const { input, popup, list } = parts;
-  if (wired.has(input)) return;
+  if (!popup || wired.has(input)) return;
   wired.add(input);
   const n = ++comboboxCount;
   if (!popup.id) popup.id = `ui-combobox-${n}`;
@@ -244,35 +269,45 @@ function wireCombobox(parts) {
   input.setAttribute("autocomplete", "off");
   list.setAttribute("role", "listbox");
   list.querySelectorAll(":scope > li").forEach((li) => li.setAttribute("role", "presentation"));
-  list.querySelectorAll("button, a[href], [role=option]").forEach((option, i) => {
+  list.querySelectorAll("button, a[href], [role=option]").forEach((option) => {
     option.setAttribute("role", "option");
     option.setAttribute("tabindex", "-1");
-    if (!option.id) option.id = `${popup.id}-option-${i}`;
   });
 }
 
 function setActive(parts, option, scroll = true) {
   for (const o of parts.list.querySelectorAll('[aria-selected="true"]')) o.setAttribute("aria-selected", "false");
   if (!option) return parts.input.removeAttribute("aria-activedescendant");
+  // Options the page adds later have no id yet
+  if (!option.id) option.id = `ui-option-${++optionCount}`;
   option.setAttribute("aria-selected", "true");
   parts.input.setAttribute("aria-activedescendant", option.id);
   if (scroll) option.scrollIntoView({ block: "nearest" });
 }
 
+// Back on the input, the list shows its top again
+function scrollToTop(el) {
+  for (let node = el; node && node !== doc.body; node = node.parentElement) {
+    if (node.scrollHeight > node.clientHeight && getComputedStyle(node).overflowY !== "visible") return void (node.scrollTop = 0);
+  }
+}
+
 function openCombobox(parts) {
   wireCombobox(parts);
-  if (!isOpen(parts.popup)) parts.popup.showPopover();
+  if (!parts.popup) return;
+  if (!isOpen(parts)) parts.popup.showPopover();
   parts.input.setAttribute("aria-expanded", "true");
 }
 
 function closeCombobox(parts) {
-  if (isOpen(parts.popup)) parts.popup.hidePopover();
-  parts.input.setAttribute("aria-expanded", "false");
   setActive(parts, null);
+  if (!parts.popup) return;
+  if (isOpen(parts)) parts.popup.hidePopover();
+  parts.input.setAttribute("aria-expanded", "false");
 }
 
 function filterCombobox(parts) {
-  if (parts.box.dataset.filter === "none") return;
+  if (ownFiltering(parts)) return;
   const query = fold(parts.input.value);
   for (const li of parts.list.querySelectorAll(":scope > li")) {
     const option = li.querySelector("button, a[href], [role=option]");
@@ -300,7 +335,7 @@ function onComboboxKey(event) {
 
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
-    if (!isOpen(parts.popup)) {
+    if (!isOpen(parts)) {
       filterCombobox(parts);
       openCombobox(parts);
       return setActive(parts, event.key === "ArrowDown" ? optionsIn(parts)[0] : optionsIn(parts).at(-1));
@@ -310,10 +345,12 @@ function onComboboxKey(event) {
     const steps = options.length + 1;
     const next = (((index + (event.key === "ArrowDown" ? 1 : -1) + 1) % steps) + steps) % steps;
     setActive(parts, options[next - 1] ?? null);
-  } else if (event.key === "Enter" && active && isOpen(parts.popup)) {
+    if (next === 0) scrollToTop(parts.list);
+  } else if (event.key === "Enter" && active && isOpen(parts)) {
     event.preventDefault();
     active.click();
-  } else if (event.key === "Escape" && isOpen(parts.popup)) {
+  } else if (event.key === "Escape" && parts.popup && isOpen(parts)) {
+    // A list that is always on screen leaves Escape to its dialog
     event.preventDefault();
     closeCombobox(parts);
   }
@@ -327,15 +364,12 @@ function onComboboxInput(event) {
   setActive(parts, parts.input.value ? optionsIn(parts)[0] : null);
 }
 
+// A link goes where it points. Other options become the input's value
 function onComboboxClick(event) {
-  const option = event.target.closest?.('.combobox [popover] [role="option"]');
-  if (!option) return;
-  const box = option.closest(".combobox");
-  const parts = partsOf([...box.children].find((c) => c.localName === "input"));
-  if (parts) {
-    event.preventDefault();
-    pick(parts, option);
-  }
+  const found = partsOfOption(event.target);
+  if (!found || found.option.matches("a[href]")) return;
+  event.preventDefault();
+  pick(found.parts, found.option);
 }
 
 /* aria-keyshortcuts ------------------------------------------------------ */
@@ -453,22 +487,20 @@ function start() {
   doc.addEventListener("focusin", (event) => {
     const parts = partsOf(event.target);
     if (!parts) return;
-    for (const li of parts.list.querySelectorAll(":scope > li")) li.hidden = false;
+    if (!ownFiltering(parts)) for (const li of parts.list.querySelectorAll(":scope > li")) li.hidden = false;
     openCombobox(parts);
   });
   doc.addEventListener("focusout", (event) => {
     const parts = partsOf(event.target);
-    if (parts && !parts.popup.contains(event.relatedTarget)) closeCombobox(parts);
+    if (parts && !(parts.popup ?? parts.list).contains(event.relatedTarget)) closeCombobox(parts);
   });
   // Keeps focus in the input when an option is pressed
   doc.addEventListener("pointerdown", (event) => {
-    if (event.target.closest?.('.combobox [popover] [role="option"]')) event.preventDefault();
+    if (partsOfOption(event.target)) event.preventDefault();
   });
   doc.addEventListener("pointermove", (event) => {
-    const option = event.target.closest?.('.combobox [popover] [role="option"]');
-    const input = option && [...option.closest(".combobox").children].find((c) => c.localName === "input");
-    const parts = input && partsOf(input);
-    if (parts && option.getAttribute("aria-selected") !== "true") setActive(parts, option, false);
+    const found = partsOfOption(event.target);
+    if (found && found.option.getAttribute("aria-selected") !== "true") setActive(found.parts, found.option, false);
   });
 
   let scheduled = false;
