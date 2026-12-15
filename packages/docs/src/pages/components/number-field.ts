@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 import { titleActions } from "../../components/standalone";
 import { icon } from "../../icon";
 
@@ -11,6 +11,12 @@ const toc = [
   { id: "constraints", label: "Constraints" },
   { id: "in-field", label: "In a Field" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Prefix", values: ["[data-prefix]"], description: "Places an adornment before the input" },
+  { type: "Suffix", values: ["[data-suffix]"], description: "Places an adornment after the input" },
+  { type: "Loading", values: ["[aria-busy]"], description: "Shows a spinner in the input" },
 ];
 
 export async function NumberFieldPage(path: string) {
@@ -46,10 +52,10 @@ export async function NumberFieldPage(path: string) {
       </div>
       <div class="example">
         <div class="preview preview-padded">
-          <input type="number" pattern="[0-9]*" placeholder="0" style="width:100%" />
+          <input type="number" aria-label="Amount" pattern="[0-9]*" placeholder="0" style="width:100%" />
         </div>
         <div class="code-block">
-          ${raw(await highlight('<input type="number" pattern="[0-9]*" placeholder="0" />'))}
+          ${raw(await highlight('<input type="number" aria-label="Amount" pattern="[0-9]*" placeholder="0" />'))}
         </div>
       </div>
 
@@ -172,11 +178,7 @@ export async function NumberFieldPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Prefix", values: ["[data-prefix]"], description: "Places an adornment before the input" },
-        { type: "Suffix", values: ["[data-suffix]"], description: "Places an adornment after the input" },
-        { type: "Loading", values: ["[aria-busy]"], description: "Shows a spinner in the input" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

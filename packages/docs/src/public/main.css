@@ -245,6 +245,9 @@ body {
 .search-dialog {
   width: min(560px, calc(100vw - 2rem));
   max-width: none;
+  /* Outside [open], so it holds while the dialog fades out. The browser
+     keeps display: flex during the fade, and a row would shrink the card */
+  flex-direction: column;
 
   > article {
     header {
@@ -256,7 +259,6 @@ body {
 
   &[open] {
     display: flex;
-    flex-direction: column;
   }
 }
 

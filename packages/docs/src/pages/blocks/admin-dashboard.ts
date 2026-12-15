@@ -225,7 +225,7 @@ export async function AdminDashboardPage(path: string) {
               <div class="admin-toolbar">
                 <label>
                   ${raw(icon("search", { size: 14, attrs: "data-prefix" }))}
-                  <input type="search" placeholder="Filter tasks..." />
+                  <input type="search" placeholder="Filter tasks..." aria-label="Filter tasks" />
                 </label>
                 <button class="outlined" popovertarget="status-filter">
                   ${raw(icon("circle-dot", { size: 14 }))} Status
@@ -380,6 +380,7 @@ export async function AdminDashboardPage(path: string) {
                         <td>
                           <button
                             class="ghost square"
+                            aria-label="Actions for ${task.id}"
                             style="anchor-name:--task-actions-${i}"
                             popovertarget="task-actions-${i}"
                           >
@@ -421,7 +422,7 @@ export async function AdminDashboardPage(path: string) {
                 <span>0 of 100 row(s) selected.</span>
                 <div style="display:flex;align-items:center;gap:1rem">
                   <span>Rows per page</span>
-                  <select>
+                  <select aria-label="Rows per page">
                     <button>
                       <selectedcontent></selectedcontent>
                       ${raw(icon("chevron-down"))}
@@ -538,7 +539,7 @@ export async function AdminDashboardPage(path: string) {
     <div class="admin-toolbar">
       <label>
         <svg data-prefix><!-- search --></svg>
-        <input type="search" placeholder="Filter tasks..." />
+        <input type="search" placeholder="Filter tasks..." aria-label="Filter tasks" />
       </label>
       <button class="outlined" popovertarget="status-filter">
         <svg><!-- circle-dot --></svg> Status
@@ -582,7 +583,7 @@ export async function AdminDashboardPage(path: string) {
           <td><svg><!-- circle --></svg> In Progress</td>
           <td><svg><!-- minus --></svg> Medium</td>
           <td>
-            <button class="ghost square" style="anchor-name:--row-1" popovertarget="row-actions-1">
+            <button class="ghost square" style="anchor-name:--row-1" popovertarget="row-actions-1" aria-label="Actions for TASK-8782">
               <svg><!-- dots --></svg>
             </button>
             <div id="row-actions-1" popover style="position-anchor:--row-1;top:anchor(bottom);right:anchor(right);left:unset;margin:0">
@@ -604,13 +605,13 @@ export async function AdminDashboardPage(path: string) {
       <span>0 of 100 row(s) selected.</span>
       <div style="display:flex;align-items:center;gap:1rem">
         <span>Rows per page</span>
-        <select style="width:auto"><option>10</option></select>
+        <select style="width:auto" aria-label="Rows per page"><option>10</option></select>
         <span>Page 1 of 10</span>
         <fieldset role="group">
-          <button class="outlined square" disabled><svg><!-- chevrons-left --></svg></button>
-          <button class="outlined square" disabled><svg><!-- chevron-left --></svg></button>
-          <button class="outlined square"><svg><!-- chevron-right --></svg></button>
-          <button class="outlined square"><svg><!-- chevrons-right --></svg></button>
+          <button class="outlined square" disabled aria-label="First page"><svg><!-- chevrons-left --></svg></button>
+          <button class="outlined square" disabled aria-label="Previous page"><svg><!-- chevron-left --></svg></button>
+          <button class="outlined square" aria-label="Next page"><svg><!-- chevron-right --></svg></button>
+          <button class="outlined square" aria-label="Last page"><svg><!-- chevrons-right --></svg></button>
         </fieldset>
       </div>
     </small>

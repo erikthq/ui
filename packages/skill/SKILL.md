@@ -11,7 +11,7 @@ One CSS file that styles native HTML elements. A `<button>` is already a styled 
 <link rel="stylesheet" href="https://esm.sh/@erikt/ui" />
 ```
 
-Full docs live at https://ui.erikt.me. Every component has a page at `https://ui.erikt.me/components/<name>`. The full list is at https://ui.erikt.me/llms.txt.
+When `@erikt/ui` is installed, its docs ship with it, matched to the installed version: `npx @erikt/ui info <name>` prints a component's docs as Markdown, and `npx @erikt/ui list` lists them all. Online, every page has a Markdown copy at `https://ui.erikt.me/components/<name>.md`, and https://ui.erikt.me/llms.txt lists them.
 
 ## Principles
 
@@ -19,7 +19,7 @@ Full docs live at https://ui.erikt.me. Every component has a page at `https://ui
 2. **Compose, don't reinvent.** A settings page is tabs, cards and fields. A row menu is a ghost button plus a popover with a `<menu>`.
 3. **Use built-in variants before custom styles.** `class="outlined"`, `class="ghost destructive"`, `class="badge constructive"`.
 4. **Write CSS for layout only.** Use `flex` and `grid` to arrange things. A few flow helpers (`.flex`, `.flex-col`, `.grid`, `.gap-1` to `.gap-8`) cover the common cases. Leave colors, borders, padding and type to the library.
-5. **Use the platform, not JavaScript.** Popover API for menus and toasts, `<dialog>` for modals, `<details>` for disclosure, radio inputs plus `:has()` for tabs.
+5. **Use the platform, not JavaScript.** Popover API for menus and toasts, `<dialog>` for modals, `<details>` for disclosure, radio inputs plus `:has()` for tabs. For the few things HTML can't do yet (arrow keys in menus and toolbars, a filtering combobox, keyboard shortcuts, a color scheme switch), load `@erikt/ui/behaviors` and use its attributes. Don't write your own handlers. See [rules/behaviors.md](./rules/behaviors.md).
 6. **Fit the project.** Write any extra code the way the project already does. JSX in React, Tailwind classes for layout in a Tailwind project. See [rules/frameworks.md](./rules/frameworks.md).
 
 ## Critical rules
@@ -64,6 +64,7 @@ Each rule links to a file with incorrect and correct code.
 - **Modals are `<dialog closedby="any">` with an `<article class="card">` inside.** Close buttons sit in `<form method="dialog">`.
 - **Side panels are `<dialog class="drawer">`.** Set the edge with `data-position`. For no backdrop, use `<div popover class="drawer">`.
 - **Tooltips are `data-tooltip` + `aria-label`** on the trigger. No wrapper element.
+- **Menus get `focusgroup="menu"`, toolbars `focusgroup="toolbar"`.** That gives arrow keys, Home, End and typeahead, natively in Chrome and through `@erikt/ui/behaviors` elsewhere.
 - **Toasts are `<div popover class="toast">`** holding an alert `<article>`.
 
 ## Key patterns
@@ -98,7 +99,7 @@ Each rule links to a file with incorrect and correct code.
 <!-- Dropdown menu -->
 <button popovertarget="row-menu">Actions</button>
 <div id="row-menu" popover>
-  <menu>
+  <menu focusgroup="menu">
     <li><button class="ghost">Edit</button></li>
     <li><hr /></li>
     <li><button class="ghost destructive">Delete</button></li>
@@ -139,6 +140,7 @@ Each rule links to a file with incorrect and correct code.
 | Long text | `<textarea>` (grows with content) |  |
 | Pick one from a list | `<select>` |  |
 | Pick one, searchable | `<input list>` + `<datalist>` |  |
+| Searchable list styled as a menu | `div.combobox` with an `<input>` and a `[popover]` `<menu>`. Needs `@erikt/ui/behaviors` | Command palettes, pickers with many options |
 | Number, date, color | `<input type="number">`, `type="date"`, `type="color"` |  |
 | On/off setting | `<input type="checkbox" class="switch">` | Settings rows inside a card |
 | Checkbox or radio list | `<fieldset>` + `<legend>` + `<label><input></label>` |  |
@@ -167,7 +169,8 @@ Each rule links to a file with incorrect and correct code.
 | Tabs (links between pages) | `<nav class="tab-links">` with `aria-current="page"` |  |
 | Breadcrumbs | `<nav aria-label="Breadcrumb"><ol>` |  |
 | Pagination | `<nav class="pagination">` |  |
-| Dropdown or menu | `[popover]` + `<menu>`. Nested menus with `data-placement="right top"` |  |
+| Dropdown or menu | `[popover]` + `<menu focusgroup="menu">`. Nested menus with `data-placement="right top"` |  |
+| Toolbar | `<div focusgroup="toolbar" aria-label="…">` with ghost square buttons | Editor formatting bars, table actions |
 | Floating panel | `[popover]` with an `<article class="card">` inside | Notification lists, quick forms, share panels |
 | Modal | `<dialog>` + `<article class="card">` | Confirmations, forms, login and signup |
 | Side panel | `<dialog class="drawer" data-position="right">`, or `<div popover class="drawer">` without a backdrop |  |
@@ -176,7 +179,8 @@ Each rule links to a file with incorrect and correct code.
 | Heading with subtitle | `<hgroup>` with a heading and a `<p>` (heading group) | Card titles, form titles, page headers |
 | Clickable card or row | `class="stretch-link"` on the element, with one `<a>` inside | Card links, list rows |
 | App window frame | `<div class="window">` adds a title bar only. Title with `data-title`. Style the content yourself | Terminal commands, screenshots, code demos |
-| Keyboard shortcut | `<kbd>` | Shortcut hints in menus, buttons and search inputs |
+| Keyboard shortcut | `<kbd>` for the hint, `aria-keyshortcuts="Control+K Meta+K"` to make it work (with behaviors) | Shortcut hints in menus, buttons and search inputs |
+| Light/dark switch | Radios or a select named `color-scheme` with values `light`, `dark`, `system` (with behaviors) | Settings pages, header toggles |
 | Article text | `.prose`, `<hgroup>`, `<blockquote>` |  |
 | Chat messages | `ol.chat`: one `<li>` per turn, one `<p>` per bubble, `li.sent` for the current user, `p.typing` for the typing dots | Support chats, AI assistants, comment threads |
 | Elevation | `.shadow-1` to `.shadow-5`, `.shadow-inset-1` to `-3`, `.shadow-shiny-1` to `-3`. Or `var(--ui-shadow-*)` in CSS | Raised cards, wells, glossy buttons |
@@ -188,7 +192,7 @@ Each rule links to a file with incorrect and correct code.
 
 For larger UI built from these parts (login card, settings page, table with toolbar, pricing card), see [rules/recipes.md](./rules/recipes.md).
 
-Anything in this table that the key patterns above don't show: fetch `https://ui.erikt.me/components/<name>` before you write the markup. Don't guess class names.
+Anything in this table that the key patterns above don't show: run `npx @erikt/ui info <name>` (or read `node_modules/@erikt/ui/dist/docs/components/<name>.md`, or fetch `https://ui.erikt.me/components/<name>.md`) before you write the markup. Don't guess class names. `node_modules/@erikt/ui/dist/manifest.json` lists every class and the elements it works on.
 
 ## Workflow
 
@@ -196,7 +200,12 @@ Anything in this table that the key patterns above don't show: fetch `https://ui
 2. **Pick components** from the table above. Prefer one that exists over custom markup.
 3. **Read the docs page** for any component you haven't used in this session.
 4. **Write the markup.** Add layout with `flex`/`grid` only. Add no colors, borders or padding.
-5. **Review** against the critical rules. Look for inline styles that aren't layout, hex colors, wrapper `div`s around native elements, and custom JS that the platform already does.
+5. **Check.** Run `npx @erikt/ui check <path>` and fix every error. It finds missing labels, broken ids, foreign class names and raw colors. In a React app, or for a running page, use `eriktUI.check()` from `@erikt/ui/agent` in the browser.
+6. **Review** against the critical rules. Look for inline styles that aren't layout, hex colors, wrapper `div`s around native elements, and custom JS that the platform or `@erikt/ui/behaviors` already does.
+
+## Debugging a running page
+
+Load `@erikt/ui/agent` (`<script type="module" src="https://esm.sh/@erikt/ui/agent"></script>`) and, from any tool that runs JavaScript in the page, use `window.eriktUI`: `snapshot()` lists every control with its value and state, `act([...])` fills, checks, selects and presses by label, `history()` shows recent changes and JavaScript errors. Mark dangerous actions with `data-agent-confirm="what it does"`. See [rules/behaviors.md](./rules/behaviors.md).
 
 ## Matching a design
 
@@ -246,3 +255,4 @@ More in [rules/styling.md](./rules/styling.md).
 - [rules/styling.md](./rules/styling.md): tokens, radius scale, shadows, transitions, text sizes, layout, overrides, icons, dark mode
 - [rules/recipes.md](./rules/recipes.md): login card, settings page, confirmation modal, table with toolbar, stat tiles, pricing card
 - [rules/frameworks.md](./rules/frameworks.md): React, Vue, Svelte and Tailwind
+- [rules/behaviors.md](./rules/behaviors.md): focusgroup, combobox, keyboard shortcuts, color scheme, the checker, offline docs, the agent bridge and its data-agent-* attributes

@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -11,6 +11,11 @@ const toc = [
   { id: "code", label: "Code" },
   { id: "media", label: "Media" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Title", values: ["[data-title]"], description: "Text shown in the title bar" },
+  { type: "Dots", values: ["--window-red", "--window-yellow", "--window-green"], description: "Colors of the three dots" },
 ];
 
 export async function WindowPage(path: string) {
@@ -126,10 +131,7 @@ export async function WindowPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Title", values: ["[data-title]"], description: "Text shown in the title bar" },
-        { type: "Dots", values: ["--window-red", "--window-yellow", "--window-green"], description: "Colors of the three dots" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

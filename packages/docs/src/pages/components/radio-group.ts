@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 import { standaloneLink, titleActions } from "../../components/standalone";
 
 const toc = [
@@ -11,6 +11,10 @@ const toc = [
   { id: "description", label: "With description" },
   { id: "required", label: "Required" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Required", values: ["[required]"], description: "Adds a red asterisk to the legend" },
 ];
 
 export async function RadioGroupPage(path: string) {
@@ -211,9 +215,7 @@ export async function RadioGroupPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Required", values: ["[required]"], description: "Adds a red asterisk to the legend" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

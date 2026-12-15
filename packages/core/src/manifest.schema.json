@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "@erikt/ui manifest",
+  "description": "Every component in @erikt/ui: what it styles, how to use it, and where its docs are. Built from the CSS source and the docs on every build.",
+  "type": "object",
+  "required": ["name", "version", "tokens", "components"],
+  "properties": {
+    "name": { "const": "@erikt/ui" },
+    "version": { "type": "string" },
+    "docs": { "type": "string", "description": "Base URL of the docs site" },
+    "tokens": {
+      "type": "object",
+      "description": "Every --ui-* and --ease-* custom property, with its value as written in the source",
+      "additionalProperties": { "type": "string" }
+    },
+    "behaviors": {
+      "type": "object",
+      "description": "Opt-in JavaScript behaviors in @erikt/ui/behaviors, keyed by the attribute or selector that turns them on",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "selector": { "type": "string" },
+          "description": { "type": "string" },
+          "docs": { "type": "string" }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "description": "Keyed by component name, like button or text-field",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "description": "Display name, from the docs" },
+          "description": { "type": "string", "description": "One line, from the docs" },
+          "docs": { "type": "string", "description": "URL of the docs page" },
+          "markdown": { "type": "string", "description": "Path of the docs page as Markdown, relative to the package root" },
+          "css": { "type": ["string", "null"], "description": "Import path of the standalone stylesheet, or null for docs-only patterns" },
+          "imports": { "type": "array", "items": { "type": "string" }, "description": "Components this one is built on. Their CSS ships in its standalone file" },
+          "elements": { "type": "array", "items": { "type": "string" }, "description": "HTML elements its selectors style" },
+          "classes": {
+            "type": "object",
+            "description": "Classes its selectors use. The value lists the elements a class must be on, or [\"*\"] when it works on any element",
+            "additionalProperties": { "type": "array", "items": { "type": "string" } }
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Attributes its selectors use, with the values they match. \"*\" means any value, or the attribute on its own",
+            "additionalProperties": { "type": "array", "items": { "type": "string" } }
+          },
+          "variables": {
+            "type": "object",
+            "properties": {
+              "defines": { "type": "array", "items": { "type": "string" }, "description": "Custom properties it sets, often ones you can override" },
+              "reads": { "type": "array", "items": { "type": "string" }, "description": "Custom properties it reads but does not set: tokens, or knobs for you to set" }
+            }
+          },
+          "api": {
+            "type": "array",
+            "description": "The API reference table from the docs. Values in one row are alternatives",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": { "type": "string" },
+                "values": { "type": "array", "items": { "type": "string" } },
+                "description": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

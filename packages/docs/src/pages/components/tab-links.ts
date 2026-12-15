@@ -3,7 +3,7 @@ import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
 import { icon } from "../../icon";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -22,6 +22,18 @@ const demo = [
   { label: "Overview", body: html`<p>The overview page.</p>` },
   { label: "Activity", body: html`<p>The activity page.</p>` },
   { label: "Settings", body: html`<p>The settings page.</p>` },
+];
+
+export const api: ApiRow[] = [
+  { type: "State", values: ['[aria-current="page"]'], description: "Marks the active link and moves the highlight to it" },
+  { type: "Disabled", values: ['[aria-disabled="true"]'], description: "Fades the link and blocks clicks" },
+  { type: "Modifier", values: [".morph"], description: "Slides the highlight with a CSS transition instead of a view transition, for DOM morphing" },
+  { type: "Transition name", values: ["--ui-tab-links-name: ui-sort"], description: "View transition name, unique per tab bar on a page" },
+  { type: "Track", values: ["--bg: var(--ui-neutral-200)"], description: "Background of the bar" },
+  { type: "Highlight", values: ["--bg-active: var(--ui-neutral-50)"], description: "Background of the highlight behind the active link" },
+  { type: "Text", values: ["--fg: var(--ui-neutral-800)"], description: "Text color of links" },
+  { type: "Hover text", values: ["--fg-hover: var(--ui-neutral-950)"], description: "Text color of a hovered link" },
+  { type: "Active text", values: ["--fg-active: var(--ui-neutral-950)"], description: "Text color of the active link" },
 ];
 
 export async function TabLinksPage(path: string) {
@@ -387,17 +399,7 @@ export async function TabLinksPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "State", values: ['[aria-current="page"]'], description: "Marks the active link and moves the highlight to it" },
-        { type: "Disabled", values: ['[aria-disabled="true"]'], description: "Fades the link and blocks clicks" },
-        { type: "Modifier", values: [".morph"], description: "Slides the highlight with a CSS transition instead of a view transition, for DOM morphing" },
-        { type: "Transition name", values: ["--ui-tab-links-name: ui-sort"], description: "View transition name, unique per tab bar on a page" },
-        { type: "Track", values: ["--bg: var(--ui-neutral-200)"], description: "Background of the bar" },
-        { type: "Highlight", values: ["--bg-active: var(--ui-neutral-50)"], description: "Background of the highlight behind the active link" },
-        { type: "Text", values: ["--fg: var(--ui-neutral-800)"], description: "Text color of links" },
-        { type: "Hover text", values: ["--fg-hover: var(--ui-neutral-950)"], description: "Text color of a hovered link" },
-        { type: "Active text", values: ["--fg-active: var(--ui-neutral-950)"], description: "Text color of the active link" },
-      ])}
+      ${apiReference(api)}
 
       <script type="module">
         // One handler for every bar on the page. The first demo also swaps its

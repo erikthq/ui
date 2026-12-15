@@ -117,6 +117,7 @@ When the trigger is inside a button group (`<fieldset role="group">`), put the p
 - Group labels are `<li><small>`.
 - Single choice items are `<li><label><input type="radio" name="sort" /> Newest</label></li>`.
 - Multiple choice items use checkboxes the same way.
+- Add `focusgroup="menu"` to the `<menu>` for arrow keys, Home, End and typeahead. Chrome does the arrow keys natively; `@erikt/ui/behaviors` covers other browsers and adds typeahead. Never write your own arrow-key handler. See [behaviors.md](./behaviors.md).
 
 **Incorrect:**
 
@@ -132,7 +133,7 @@ When the trigger is inside a button group (`<fieldset role="group">`), put the p
 
 ```html
 <div popover id="m">
-  <menu>
+  <menu focusgroup="menu">
     <li><button class="ghost">Edit</button></li>
     <li><hr /></li>
     <li><button class="ghost destructive">Delete</button></li>

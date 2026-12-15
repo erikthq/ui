@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -10,6 +10,11 @@ const toc = [
   { id: "placement", label: "Placement" },
   { id: "delay", label: "Delay" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Placement", values: ['[data-tooltip="top"]', '[data-tooltip="bottom"]', '[data-tooltip="left"]', '[data-tooltip="right"]'], description: "Side the tooltip shows on. Defaults to top" },
+  { type: "Delay", values: ["--ui-tooltip-delay"], description: "Time on hover before the tooltip shows. Defaults to 200ms" },
 ];
 
 export async function TooltipPage(path: string) {
@@ -119,10 +124,7 @@ export async function TooltipPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Placement", values: ['[data-tooltip="top"]', '[data-tooltip="bottom"]', '[data-tooltip="left"]', '[data-tooltip="right"]'], description: "Side the tooltip shows on. Defaults to top" },
-        { type: "Delay", values: ["--ui-tooltip-delay"], description: "Time on hover before the tooltip shows. Defaults to 200ms" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

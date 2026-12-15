@@ -2,13 +2,17 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
   { id: "default", label: "Default" },
   { id: "controls", label: "Other controls" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Stretch link", values: [".stretch-link"], description: "Makes the element clickable through the link inside it" },
 ];
 
 export async function StretchLinkPage(path: string) {
@@ -94,9 +98,7 @@ export async function StretchLinkPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Stretch link", values: [".stretch-link"], description: "Makes the element clickable through the link inside it" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

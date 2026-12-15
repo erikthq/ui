@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -11,6 +11,12 @@ const toc = [
   { id: "popover", label: "As a popover" },
   { id: "with-header-footer", label: "With header & footer" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Placement", values: ['[data-position="left"]', '[data-position="right"]', '[data-position="top"]', '[data-position="bottom"]'], description: "The edge the drawer slides in from. Right by default" },
+  { type: "Variant", values: ["dialog.drawer", "[popover].drawer"], description: "A dialog opens with a backdrop. A popover opens without one and leaves the page usable" },
+  { type: "Scroll lock", values: ["[scroll-lock]"], description: "Stops the page from scrolling while a dialog drawer is open" },
 ];
 
 export async function DrawerPage(path: string) {
@@ -302,11 +308,7 @@ export async function DrawerPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Placement", values: ['[data-position="left"]', '[data-position="right"]', '[data-position="top"]', '[data-position="bottom"]'], description: "The edge the drawer slides in from. Right by default" },
-        { type: "Variant", values: ["dialog.drawer", "[popover].drawer"], description: "A dialog opens with a backdrop. A popover opens without one and leaves the page usable" },
-        { type: "Scroll lock", values: ["[scroll-lock]"], description: "Stops the page from scrolling while a dialog drawer is open" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

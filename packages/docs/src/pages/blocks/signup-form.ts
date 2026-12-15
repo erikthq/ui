@@ -74,13 +74,13 @@ export async function SignupFormPage(path: string) {
             <div
               style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--ui-spacing-3)"
             >
-              <button type="button" class="outlined">
+              <button type="button" class="outlined" aria-label="Sign up with Apple">
                 ${raw(icon("brand-apple", { size: 14, filled: true }))}
               </button>
-              <button type="button" class="outlined">
+              <button type="button" class="outlined" aria-label="Sign up with Google">
                 ${raw(icon("brand-google", { size: 14, filled: true }))}
               </button>
-              <button type="button" class="outlined">
+              <button type="button" class="outlined" aria-label="Sign up with Facebook">
                 ${raw(icon("brand-facebook", { size: 14, filled: true }))}
               </button>
             </div>
@@ -164,9 +164,9 @@ export async function SignupFormPage(path: string) {
   </div>
 
   <div class="social-row">
-    <button type="button" class="outlined"><svg>...</svg></button>
-    <button type="button" class="outlined"><svg>...</svg></button>
-    <button type="button" class="outlined"><svg>...</svg></button>
+    <button type="button" class="outlined" aria-label="Sign up with Apple"><svg>...</svg></button>
+    <button type="button" class="outlined" aria-label="Sign up with Google"><svg>...</svg></button>
+    <button type="button" class="outlined" aria-label="Sign up with Facebook"><svg>...</svg></button>
   </div>
 
   <footer style="color:var(--ui-neutral-400)">Already have an account? <a href="#">Sign in</a></footer>

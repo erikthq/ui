@@ -140,14 +140,14 @@ export async function IntroPage(path: string) {
       <div class="example">
         <div class="preview">
           <fieldset role="group">
-            <input type="text" placeholder="Input" style="width:180px" />
+            <input type="text" placeholder="Input" aria-label="Input" style="width:180px" />
             <button>Button</button>
           </fieldset>
         </div>
         <div class="code-block">
           ${raw(
             await highlight(
-              '<fieldset role="group"><input type="text" placeholder="Input" />\n<button>Button</button></fieldset>',
+              '<fieldset role="group"><input type="text" placeholder="Input" aria-label="Input" />\n<button>Button</button></fieldset>',
             ),
           )}
         </div>
@@ -172,9 +172,9 @@ export async function IntroPage(path: string) {
           <div
             style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--ui-spacing-3);width:100%;max-width:400px;margin:auto"
           >
-            <input type="text" placeholder="First name" />
-            <input type="text" placeholder="Last name" />
-            <input type="email" placeholder="Email" style="grid-column:1/-1" />
+            <input type="text" placeholder="First name" aria-label="First name" />
+            <input type="text" placeholder="Last name" aria-label="Last name" />
+            <input type="email" placeholder="Email" aria-label="Email" style="grid-column:1/-1" />
             <button style="grid-column:1/-1;justify-self:end">Submit</button>
           </div>
         </div>
@@ -198,9 +198,9 @@ export async function IntroPage(path: string) {
               </style>
 
               <form>
-              <input type="text" placeholder="First name" />
-              <input type="text" placeholder="Last name" />
-              <input type="email" placeholder="Email" />
+              <input type="text" placeholder="First name" aria-label="First name" />
+              <input type="text" placeholder="Last name" aria-label="Last name" />
+              <input type="email" placeholder="Email" aria-label="Email" />
               <button type="submit">Submit</button>
             </form>`),
           )}

@@ -1,5 +1,6 @@
 import { mkdir, writeFile, copyFile, cp, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
+import { toMarkdown } from "./markdown.mjs";
 
 const { default: app } = await import("../dist/.server/index.js");
 
@@ -92,10 +93,20 @@ const routes = [
   "/getting-started/skills",
   "/utilities/relative-time",
   "/utilities/copy-to-clipboard",
+  "/utilities/behaviors",
+  "/utilities/focusgroup",
+  "/utilities/keyboard-shortcuts",
+  "/utilities/color-scheme",
+  "/utilities/agent-bridge",
+  "/getting-started/agents",
   "/llms.txt",
+  "/manifest.json",
 ];
 
 const outDir = new URL("../dist", import.meta.url).pathname;
+const siteOrigin = (process.env.SITE_URL ?? "https://ui.erikt.me").replace(/\/$/, "");
+const baseUrl = process.env.BASE_URL ? siteOrigin + process.env.BASE_URL.replace(/\/$/, "") : siteOrigin;
+const markdown = new Map();
 
 // Clear pages from earlier builds, keeping the server bundle this build just wrote
 for (const entry of await readdir(outDir)) {
@@ -112,16 +123,34 @@ for (const route of routes) {
     const dir = route === "/" ? outDir : join(outDir, route);
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, "index.html"), content);
+
+    // The same page as Markdown, for agents: /components/button.md
+    const md = route === "/" ? null : toMarkdown(content, { base: baseUrl, url: baseUrl + route });
+    if (md) {
+      await writeFile(join(outDir, `${route}.md`), md);
+      markdown.set(route, md);
+    }
   }
   console.log(`  ${route}`);
 }
 
-// Copy ui.css and elements.js to dist
+// Copy ui.css and the scripts to dist
 const coreCss = new URL("../../core/dist/ui.css", import.meta.url).pathname;
 await copyFile(coreCss, join(outDir, "ui.css"));
 
-const coreElements = new URL("../../core/dist/elements.js", import.meta.url).pathname;
-await copyFile(coreElements, join(outDir, "elements.js"));
+for (const script of ["elements.js", "behaviors.js", "agent.js", "check.js"]) {
+  await copyFile(new URL(`../../core/dist/${script}`, import.meta.url).pathname, join(outDir, script));
+}
+
+// Every guide, component and utility page in one file
+const fullOrder = (r) => (r.startsWith("/getting-started") ? 0 : r.startsWith("/components/") ? 1 : r.startsWith("/utilities") ? 2 : 3);
+const full = [...markdown]
+  .filter(([r]) => fullOrder(r) < 3)
+  .sort(([a], [b]) => fullOrder(a) - fullOrder(b))
+  .map(([, md]) => md)
+  .join("\n\n");
+await writeFile(join(outDir, "llms-full.txt"), `# @erikt/ui: full documentation\n\n${full}`);
+console.log(`  llms-full.txt and ${markdown.size} .md pages`);
 
 // Copy minisearch ESM bundle
 const miniSearchSrc = new URL("../node_modules/minisearch/dist/es/index.js", import.meta.url).pathname;
@@ -135,8 +164,6 @@ await cp(publicDir, outDir, { recursive: true });
 await writeFile(join(outDir, ".nojekyll"), "");
 
 // Generate sitemap.xml
-const siteOrigin = (process.env.SITE_URL ?? "https://ui.erikt.me").replace(/\/$/, "");
-const baseUrl = process.env.BASE_URL ? siteOrigin + process.env.BASE_URL.replace(/\/$/, "") : siteOrigin;
 const htmlRoutes = routes.filter(r => !r.includes("."));
 const today = new Date().toISOString().split("T")[0];
 const priorities = { "/": "1.0", default: "0.8" };

@@ -2,13 +2,24 @@ import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
   { id: "default", label: "Default" },
   { id: "in-a-field", label: "In a field" },
+  { id: "reading-the-value", label: "Reading the value" },
+  { id: "always-visible-list", label: "Always-visible list" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Filter", values: ["[hidden]"], description: "Hides an option. With none left the list shows No results" },
+  { type: "Own filtering", values: ['[data-filter="none"]'], description: "On .combobox. Behaviors stops filtering, so you can fill the list yourself" },
+  { type: "Value", values: ["[value]"], description: "On an option. Used as the input's value instead of the option's text" },
+  { type: "Active", values: ['[aria-selected="true"]'], description: "The option the arrow keys are on. Set by Behaviors" },
+  { type: "Always-visible list", values: ['role="combobox"', "aria-controls"], description: "On an input outside a .combobox. Names a listbox that stays on screen. Behaviors handles the keys" },
+  { type: "Listbox", values: ['menu[role="listbox"]'], description: "The always-visible list. Takes data-filter=\"none\" to fill it yourself" },
 ];
 
 export async function ComboboxPage(path: string) {
@@ -25,8 +36,9 @@ export async function ComboboxPage(path: string) {
           </div>
           <p>
             A searchable dropdown built from a text input and the native
-            Popover API. CSS does the presentation. A short inline script
-            filters the list and handles the pick.
+            Popover API. CSS does the presentation.
+            <a href="${url("/utilities/behaviors")}">Behaviors</a> opens it,
+            filters it and handles the keys.
           </p>
         </hgroup>
 
@@ -47,9 +59,12 @@ export async function ComboboxPage(path: string) {
         </dl>
 
         <p>
-          Each <code>anchor-name</code> must be unique per combobox on the page.
-          Set it via an inline style and reference the same value as
-          <code>position-anchor</code> on the popover.
+          Load <a href="${url("/utilities/behaviors")}"><code>@erikt/ui/behaviors</code></a>
+          once. It opens the list on focus, filters it as you type, and lets
+          the arrow keys and Enter pick an option while focus stays in the
+          input. It adds the ARIA (<code>role="combobox"</code>,
+          <code>aria-expanded</code>, <code>aria-activedescendant</code>) and
+          anchors the popover to the input, so the markup stays plain.
         </p>
 
         <h2 id="standalone">Standalone</h2>
@@ -66,22 +81,8 @@ export async function ComboboxPage(path: string) {
       <div class="example">
         <div class="preview">
           <div class="combobox" style="width: 14rem">
-            <input
-              type="search"
-              placeholder="Search fruits..."
-              style="anchor-name: --combobox-demo"
-              onfocus="if(!this.dataset.skip&&!this.nextElementSibling.matches(':popover-open'))this.nextElementSibling.showPopover();delete this.dataset.skip"
-              onblur="if(!this.nextElementSibling.contains(event.relatedTarget))setTimeout(()=>this.nextElementSibling.matches(':popover-open')&&this.nextElementSibling.hidePopover())"
-              onkeydown="if(event.key==='ArrowDown'){event.preventDefault();const f=this.nextElementSibling.querySelector('li:not([hidden]) button');f&&f.focus()}"
-              oninput="this.nextElementSibling.querySelectorAll('li').forEach(li=>li.hidden=!li.textContent.toLowerCase().includes(this.value.toLowerCase()))"
-            />
-            <div
-              popover="manual"
-              style="position-anchor: --combobox-demo"
-              onpointerdown="const b=event.target.closest('button');if(b){event.preventDefault();this.previousElementSibling.value=b.textContent.trim();this.hidePopover()}"
-              onkeydown="const btns=[...this.querySelectorAll('li:not([hidden]) button')],i=btns.indexOf(event.target);if(event.key==='ArrowDown'){event.preventDefault();(btns[i+1]||btns[0])?.focus()}else if(event.key==='ArrowUp'){event.preventDefault();i>0?btns[i-1].focus():this.previousElementSibling.focus()}else if(event.key==='Escape'){this.previousElementSibling.dataset.skip=1;this.hidePopover();this.previousElementSibling.focus()}else if(event.key==='Enter'){event.preventDefault();const b=event.target.closest('button');if(b){this.previousElementSibling.value=b.textContent.trim();this.hidePopover();this.previousElementSibling.focus()}}"
-              onfocusout="if(!this.contains(event.relatedTarget)&&event.relatedTarget!==this.previousElementSibling)setTimeout(()=>this.matches(':popover-open')&&this.hidePopover())"
-            >
+            <input type="search" placeholder="Search fruits..." aria-label="Fruit" />
+            <div popover>
               <menu>
                 <li><button class="ghost">Apple</button></li>
                 <li><button class="ghost">Banana</button></li>
@@ -95,16 +96,8 @@ export async function ComboboxPage(path: string) {
         <div class="code-block">
           ${raw(
             await highlight(`<div class="combobox">
-  <input type="search" placeholder="Search fruits..."
-    style="anchor-name: --my-combobox"
-    onfocus="if(!this.dataset.skip&&!this.nextElementSibling.matches(':popover-open'))this.nextElementSibling.showPopover();delete this.dataset.skip"
-    onblur="if(!this.nextElementSibling.contains(event.relatedTarget))setTimeout(()=>this.nextElementSibling.matches(':popover-open')&&this.nextElementSibling.hidePopover())"
-    onkeydown="if(event.key==='ArrowDown'){event.preventDefault();const f=this.nextElementSibling.querySelector('li:not([hidden]) button');f&&f.focus()}"
-    oninput="this.nextElementSibling.querySelectorAll('li').forEach(li=>li.hidden=!li.textContent.toLowerCase().includes(this.value.toLowerCase()))">
-  <div popover="manual" style="position-anchor: --my-combobox"
-    onpointerdown="const b=event.target.closest('button');if(b){event.preventDefault();this.previousElementSibling.value=b.textContent.trim();this.hidePopover()}"
-    onkeydown="const btns=[...this.querySelectorAll('li:not([hidden]) button')],i=btns.indexOf(event.target);if(event.key==='ArrowDown'){event.preventDefault();(btns[i+1]||btns[0])?.focus()}else if(event.key==='ArrowUp'){event.preventDefault();i>0?btns[i-1].focus():this.previousElementSibling.focus()}else if(event.key==='Escape'){this.previousElementSibling.dataset.skip=1;this.hidePopover();this.previousElementSibling.focus()}else if(event.key==='Enter'){event.preventDefault();const b=event.target.closest('button');if(b){this.previousElementSibling.value=b.textContent.trim();this.hidePopover();this.previousElementSibling.focus()}}"
-    onfocusout="if(!this.contains(event.relatedTarget)&&event.relatedTarget!==this.previousElementSibling)setTimeout(()=>this.matches(':popover-open')&&this.hidePopover())">
+  <input type="search" placeholder="Search fruits..." aria-label="Fruit" />
+  <div popover>
     <menu>
       <li><button class="ghost">Apple</button></li>
       <li><button class="ghost">Banana</button></li>
@@ -127,22 +120,8 @@ export async function ComboboxPage(path: string) {
           <label class="field">
             <span>Favourite fruit</span>
             <div class="combobox">
-              <input
-                type="search"
-                placeholder="Search..."
-                style="anchor-name: --combobox-field-demo"
-                onfocus="if(!this.dataset.skip&&!this.nextElementSibling.matches(':popover-open'))this.nextElementSibling.showPopover();delete this.dataset.skip"
-                onblur="if(!this.nextElementSibling.contains(event.relatedTarget))setTimeout(()=>this.nextElementSibling.matches(':popover-open')&&this.nextElementSibling.hidePopover())"
-                onkeydown="if(event.key==='ArrowDown'){event.preventDefault();const f=this.nextElementSibling.querySelector('li:not([hidden]) button');f&&f.focus()}"
-                oninput="this.nextElementSibling.querySelectorAll('li').forEach(li=>li.hidden=!li.textContent.toLowerCase().includes(this.value.toLowerCase()))"
-              />
-              <div
-                popover="manual"
-                style="position-anchor: --combobox-field-demo"
-                onpointerdown="const b=event.target.closest('button');if(b){event.preventDefault();this.previousElementSibling.value=b.textContent.trim();this.hidePopover()}"
-                onkeydown="const btns=[...this.querySelectorAll('li:not([hidden]) button')],i=btns.indexOf(event.target);if(event.key==='ArrowDown'){event.preventDefault();(btns[i+1]||btns[0])?.focus()}else if(event.key==='ArrowUp'){event.preventDefault();i>0?btns[i-1].focus():this.previousElementSibling.focus()}else if(event.key==='Escape'){this.previousElementSibling.dataset.skip=1;this.hidePopover();this.previousElementSibling.focus()}else if(event.key==='Enter'){event.preventDefault();const b=event.target.closest('button');if(b){this.previousElementSibling.value=b.textContent.trim();this.hidePopover();this.previousElementSibling.focus()}}"
-                onfocusout="if(!this.contains(event.relatedTarget)&&event.relatedTarget!==this.previousElementSibling)setTimeout(()=>this.matches(':popover-open')&&this.hidePopover())"
-              >
+              <input type="search" placeholder="Search..." />
+              <div popover>
                 <menu>
                   <li><button class="ghost">Apple</button></li>
                   <li><button class="ghost">Banana</button></li>
@@ -159,16 +138,8 @@ export async function ComboboxPage(path: string) {
             await highlight(`<label class="field">
   <span>Favourite fruit</span>
   <div class="combobox">
-    <input type="search" placeholder="Search..."
-      style="anchor-name: --my-combobox"
-      onfocus="if(!this.dataset.skip&&!this.nextElementSibling.matches(':popover-open'))this.nextElementSibling.showPopover();delete this.dataset.skip"
-      onblur="if(!this.nextElementSibling.contains(event.relatedTarget))setTimeout(()=>this.nextElementSibling.matches(':popover-open')&&this.nextElementSibling.hidePopover())"
-      onkeydown="if(event.key==='ArrowDown'){event.preventDefault();const f=this.nextElementSibling.querySelector('li:not([hidden]) button');f&&f.focus()}"
-      oninput="this.nextElementSibling.querySelectorAll('li').forEach(li=>li.hidden=!li.textContent.toLowerCase().includes(this.value.toLowerCase()))">
-    <div popover="manual" style="position-anchor: --my-combobox"
-      onpointerdown="const b=event.target.closest('button');if(b){event.preventDefault();this.previousElementSibling.value=b.textContent.trim();this.hidePopover()}"
-      onkeydown="const btns=[...this.querySelectorAll('li:not([hidden]) button')],i=btns.indexOf(event.target);if(event.key==='ArrowDown'){event.preventDefault();(btns[i+1]||btns[0])?.focus()}else if(event.key==='ArrowUp'){event.preventDefault();i>0?btns[i-1].focus():this.previousElementSibling.focus()}else if(event.key==='Escape'){this.previousElementSibling.dataset.skip=1;this.hidePopover();this.previousElementSibling.focus()}else if(event.key==='Enter'){event.preventDefault();const b=event.target.closest('button');if(b){this.previousElementSibling.value=b.textContent.trim();this.hidePopover();this.previousElementSibling.focus()}}"
-      onfocusout="if(!this.contains(event.relatedTarget)&&event.relatedTarget!==this.previousElementSibling)setTimeout(()=>this.matches(':popover-open')&&this.hidePopover())">
+    <input type="search" placeholder="Search..." />
+    <div popover>
       <menu>
         <li><button class="ghost">Apple</button></li>
         <li><button class="ghost">Banana</button></li>
@@ -181,9 +152,90 @@ export async function ComboboxPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Filter", values: ["[hidden]"], description: "Hides an option. With none left the list shows No results" },
-      ])}
+      <div class="prose">
+        <h2 id="reading-the-value">Reading the value</h2>
+        <p>
+          Picking an option sets the input's value and fires
+          <code>input</code> and <code>change</code>, so a form, React or Vue
+          reads it like any input. An option's <code>value</code> attribute is
+          used instead of its text when it has one.
+        </p>
+        <p>
+          To filter yourself, like with results from a server, add
+          <code>data-filter="none"</code> to the <code>.combobox</code> and
+          replace the list on <code>input</code>. The keys and ARIA still work.
+        </p>
+      </div>
+      <div class="example">
+        <div class="code-block">
+          ${raw(
+            await highlight(`<div class="combobox" data-filter="none">
+  <input type="search" aria-label="City" />
+  <div popover>
+    <menu></menu>
+  </div>
+</div>`),
+          )}
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="always-visible-list">Always-visible list</h2>
+        <p>
+          A search dialog or a command palette shows its results all the
+          time, not in a popover. Give the input <code>role="combobox"</code>
+          and <code>aria-controls</code> with the id of a
+          <code>&lt;menu role="listbox"&gt;</code>. Behaviors then handles the
+          arrow keys, <kbd>Enter</kbd> and the mouse, and focus stays in the
+          input. A link option goes to its page. Other options set the input's
+          value.
+        </p>
+        <p>
+          The list filters as you type. To fill it yourself, add
+          <code>data-filter="none"</code> to the list. The docs search works
+          like this.
+        </p>
+      </div>
+      <div class="example">
+        <div class="preview preview-padded">
+          <input
+            type="search"
+            role="combobox"
+            aria-controls="combobox-inline-list"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            autocomplete="off"
+            aria-label="Command"
+            placeholder="Type a command..."
+          />
+          <menu role="listbox" id="combobox-inline-list" aria-label="Commands">
+            <li><button class="ghost" role="option" tabindex="-1">New file</button></li>
+            <li><button class="ghost" role="option" tabindex="-1">Open recent</button></li>
+            <li><button class="ghost" role="option" tabindex="-1">Save all</button></li>
+            <li><button class="ghost" role="option" tabindex="-1">Close window</button></li>
+          </menu>
+        </div>
+        <div class="code-block">
+          ${raw(
+            await highlight(`<input
+  type="search"
+  role="combobox"
+  aria-controls="commands"
+  aria-expanded="true"
+  aria-autocomplete="list"
+  autocomplete="off"
+  aria-label="Command"
+/>
+<menu role="listbox" id="commands" aria-label="Commands">
+  <li><button class="ghost" role="option" tabindex="-1">New file</button></li>
+  <li><button class="ghost" role="option" tabindex="-1">Open recent</button></li>
+  <li><a class="button ghost" role="option" tabindex="-1" href="/settings">Settings</a></li>
+</menu>`),
+          )}
+        </div>
+      </div>
+
+      ${apiReference(api)}
     `,
   });
 }

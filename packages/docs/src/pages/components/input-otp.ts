@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 import { standaloneLink, titleActions } from "../../components/standalone";
 
 const toc = [
@@ -12,6 +12,16 @@ const toc = [
   { id: "in-field", label: "In a field" },
   { id: "disabled", label: "Disabled" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Length", values: ["[maxlength]"], description: "Sets the number of boxes, from 1 to 10" },
+  { type: "Box count", values: ["--otp-length: 6"], description: "Overrides the number of boxes" },
+  { type: "Box size", values: ["--otp-cell-size: 2.75rem"], description: "Width and height of each box" },
+  { type: "Gap", values: ["--otp-gap: var(--ui-spacing-2)"], description: "Space between the boxes" },
+  { type: "Corners", values: ["--otp-radius: var(--ui-rounded-2)"], description: "Corner radius of each box" },
+  { type: "Focus ring", values: ["--otp-ring: 2px"], description: "Width of the ring around each box on focus" },
+  { type: "Disabled", values: ["[disabled]"], description: "Fades the input" },
 ];
 
 export async function InputOtpPage(path: string) {
@@ -258,15 +268,7 @@ export async function InputOtpPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Length", values: ["[maxlength]"], description: "Sets the number of boxes, from 1 to 10" },
-        { type: "Box count", values: ["--otp-length: 6"], description: "Overrides the number of boxes" },
-        { type: "Box size", values: ["--otp-cell-size: 2.75rem"], description: "Width and height of each box" },
-        { type: "Gap", values: ["--otp-gap: var(--ui-spacing-2)"], description: "Space between the boxes" },
-        { type: "Corners", values: ["--otp-radius: var(--ui-rounded-2)"], description: "Corner radius of each box" },
-        { type: "Focus ring", values: ["--otp-ring: 2px"], description: "Width of the ring around each box on focus" },
-        { type: "Disabled", values: ["[disabled]"], description: "Fades the input" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

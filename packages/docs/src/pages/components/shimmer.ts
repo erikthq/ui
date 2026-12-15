@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -23,6 +23,16 @@ async function example(code: string) {
     <div class="code-block">${raw(await highlight(code))}</div>
   </div>`;
 }
+
+export const api: ApiRow[] = [
+  { type: "Direction", values: [".reverse"], description: "Sweeps against the reading direction" },
+  { type: "Repeat", values: [".once"], description: "Sweeps one time, then stops" },
+  { type: "Color", values: ["--shimmer-color"], description: "Color of the band. Defaults to the text color" },
+  { type: "Muted color", values: ["--shimmer-muted"], description: "Color of the text under the band" },
+  { type: "Duration", values: ["--shimmer-duration"], description: "Time of one sweep" },
+  { type: "Spread", values: ["--shimmer-spread"], description: "Width of the band" },
+  { type: "Angle", values: ["--shimmer-angle"], description: "Tilt of the band" },
+];
 
 export async function ShimmerPage(path: string) {
   return Layout({
@@ -111,15 +121,7 @@ export async function ShimmerPage(path: string) {
       </div>
       ${await example(`<p class="shimmer once" style="--shimmer-duration: 1.1s">Response generated.</p>`)}
 
-      ${apiReference([
-        { type: "Direction", values: [".reverse"], description: "Sweeps against the reading direction" },
-        { type: "Repeat", values: [".once"], description: "Sweeps one time, then stops" },
-        { type: "Color", values: ["--shimmer-color"], description: "Color of the band. Defaults to the text color" },
-        { type: "Muted color", values: ["--shimmer-muted"], description: "Color of the text under the band" },
-        { type: "Duration", values: ["--shimmer-duration"], description: "Time of one sweep" },
-        { type: "Spread", values: ["--shimmer-spread"], description: "Width of the band" },
-        { type: "Angle", values: ["--shimmer-angle"], description: "Tilt of the band" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

@@ -1,5 +1,5 @@
 import { html, raw } from 'hono/html'
-import { Layout } from '../../layout'
+import { Layout, url } from '../../layout'
 import { highlight } from '../../highlight'
 
 export async function SkillsPage(path: string) {
@@ -59,6 +59,14 @@ bunx skills add erikthq/ui/packages/skill`,
           It is regenerated on every release, so it never drifts from the CSS.
           You can also just read it:
           <a href="https://github.com/erikthq/ui/blob/main/packages/skill/SKILL.md" target="_blank" rel="noopener">SKILL.md on GitHub</a>.
+        </p>
+
+        <p>
+          The npm package ships a copy for its own version, in
+          <code>node_modules/@erikt/ui/dist/skill/SKILL.md</code>. The skill
+          also teaches the agent the
+          <a href="${url("/getting-started/agents")}">agent tools</a>: offline
+          docs, <code>npx @erikt/ui check</code>, and the agent bridge.
         </p>
       </div>
     `,

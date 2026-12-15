@@ -11,6 +11,7 @@ const toc = [
   { id: "with-section-labels", label: "With section labels" },
   { id: "with-radios", label: "With radios" },
   { id: "with-checkboxes", label: "With checkboxes" },
+  { id: "keyboard", label: "Keyboard" },
 ];
 
 export async function MenuPage(path: string) {
@@ -298,6 +299,30 @@ export async function MenuPage(path: string) {
   <li><label>
     <input type="checkbox" name="modified" /> Modified
   </label></li>
+</menu>`),
+          )}
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="keyboard">Keyboard</h2>
+        <p>
+          Add <code>focusgroup="menu"</code> to the <code>&lt;menu&gt;</code>.
+          The up and down arrows then move between items, Home and End jump to
+          the ends, and typing a letter jumps to the item that starts with it.
+          Tab leaves the menu. Chrome does the arrow keys natively;
+          <a href="${url("/utilities/focusgroup")}">Behaviors</a> covers the
+          rest.
+        </p>
+      </div>
+      <div class="example">
+        <div class="code-block">
+          ${raw(
+            await highlight(`<menu focusgroup="menu">
+  <li><button class="ghost">Edit</button></li>
+  <li><button class="ghost">Duplicate</button></li>
+  <li><hr /></li>
+  <li><button class="ghost destructive">Delete</button></li>
 </menu>`),
           )}
         </div>

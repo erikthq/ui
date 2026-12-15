@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 import { icon } from "../../icon";
 
 const toc = [
@@ -15,6 +15,10 @@ const toc = [
   { id: "with-tooltip", label: "With tooltip" },
   { id: "with-popover", label: "With popover" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Shape", values: [".square"], description: "Rounded square instead of a circle" },
 ];
 
 export async function AvatarPage(path: string) {
@@ -123,7 +127,7 @@ export async function AvatarPage(path: string) {
       <div class="example">
         <div class="preview">
           <span>
-            <button class="avatar secondary">
+            <button class="avatar secondary" aria-label="Add contact">
               <img
                 src="https://api.dicebear.com/9.x/pixel-art/svg?seed=avatar-1"
                 alt=""
@@ -153,7 +157,7 @@ export async function AvatarPage(path: string) {
         <div class="code-block">
           ${raw(
             await highlight(
-              `<button class="avatar secondary">
+              `<button class="avatar secondary" aria-label="Add contact">
   <img src="/avatar.jpg" alt="" />
   <span class="badge constructive">
   <svg><!-- icon --></svg>
@@ -268,7 +272,7 @@ export async function AvatarPage(path: string) {
         </div>
         <div class="code-block">
           ${raw(
-            await highlight(`<button class="avatar secondary" popovertarget="avatar-menu">
+            await highlight(`<button class="avatar secondary" popovertarget="avatar-menu" aria-label="Open account menu">
   <img src="/avatar.jpg" alt="" />
 </button>
 
@@ -285,9 +289,7 @@ export async function AvatarPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Shape", values: [".square"], description: "Rounded square instead of a circle" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

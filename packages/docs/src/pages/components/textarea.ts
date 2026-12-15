@@ -3,13 +3,17 @@ import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
 import { icon } from "../../icon";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
   { id: "default", label: "Default" },
   { id: "composition", label: "Composition" },
   { id: "api-reference", label: "API reference" },
+];
+
+export const api: ApiRow[] = [
+  { type: "Rows", values: ['[rows="4"]'], description: "Fixed height instead of growing with the content" },
 ];
 
 export async function TextareaPage(path: string) {
@@ -42,13 +46,14 @@ export async function TextareaPage(path: string) {
         <div class="preview preview-padded">
           <textarea
             placeholder="Write something..."
+            aria-label="Message"
             style="width:100%"
           ></textarea>
         </div>
         <div class="code-block">
           ${raw(
             await highlight(
-              `<textarea placeholder="Write something..."></textarea>`,
+              `<textarea placeholder="Write something..." aria-label="Message"></textarea>`,
             ),
           )}
         </div>
@@ -82,6 +87,7 @@ export async function TextareaPage(path: string) {
               style="border-radius:0;resize:none;font-family:monospace;box-shadow:none"
               rows="6"
               data-focus
+              aria-label="Code"
             >
 console.log('Hello, world!');</textarea
             >
@@ -107,7 +113,7 @@ console.log('Hello, world!');</textarea
     <button class="ghost square" aria-label="Reload" data-tooltip><svg>...</svg></button>
     <button class="ghost square" aria-label="Copy" data-tooltip><svg>...</svg></button>
   </header>
-  <textarea data-focus style="border-radius:0;resize:none;box-shadow:none">
+  <textarea data-focus aria-label="Code" style="border-radius:0;resize:none;box-shadow:none">
     console.log('Hello, world!');
   </textarea>
   <footer style="display:flex;align-items:center;justify-content:space-between">
@@ -119,9 +125,7 @@ console.log('Hello, world!');</textarea
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Rows", values: ['[rows="4"]'], description: "Fixed height instead of growing with the content" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

@@ -74,6 +74,7 @@ export function SearchDialog() {
           id="search-list"
           role="listbox"
           aria-label="Search results"
+          data-filter="none"
         ></ul>
         <section class="empty" id="search-empty" hidden>
           ${raw(icon("search-off"))}

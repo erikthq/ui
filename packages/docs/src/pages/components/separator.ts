@@ -2,7 +2,12 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
+
+export const api: ApiRow[] = [
+  { type: "Label", values: ['[data-label="Text"]'], description: "Shows the text centered on the line" },
+  { type: "Label background", values: ["--bg-color: var(--ui-neutral-0)"], description: "Background behind the label, to match the surface" },
+];
 
 export async function SeparatorPage(path: string) {
   return Layout({
@@ -74,10 +79,7 @@ export async function SeparatorPage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Label", values: ['[data-label="Text"]'], description: "Shows the text centered on the line" },
-        { type: "Label background", values: ["--bg-color: var(--ui-neutral-0)"], description: "Background behind the label, to match the surface" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

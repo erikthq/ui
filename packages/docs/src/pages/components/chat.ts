@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 import { icon } from "../../icon";
 
 const toc = [
@@ -86,6 +86,54 @@ const jumpCode = html`<div
     <svg>...</svg>
   </button>
 </div>`;
+
+export const api: ApiRow[] = [
+  {
+    type: "Chat",
+    values: [".chat"],
+    description:
+      "The scrolling container. Holds a ul of bubbles and an optional jump button",
+  },
+  {
+    type: "Bubble",
+    values: [".bubble"],
+    description:
+      "On an li, or a div inside one. One message, with no background",
+  },
+  {
+    type: "Avatar",
+    values: [".avatar"],
+    description:
+      "First in an li. Shows who sent the bubbles, next to the last one",
+  },
+  {
+    type: "Sender",
+    values: [".me"],
+    description:
+      "On a bubble. Moves it to the other side and uses the primary color",
+  },
+  {
+    type: "Style",
+    values: [".secondary"],
+    description: "On a bubble. A gray background",
+  },
+  {
+    type: "Jump to latest",
+    values: [".jump"],
+    description:
+      "On a button last in .chat. Shows while there are newer messages below",
+  },
+  {
+    type: "Radius",
+    values: ["--ui-chat-radius"],
+    description: "Corner radius of a bubble",
+  },
+  {
+    type: "Tail",
+    values: ["--ui-chat-tail"],
+    description: "Corner radius where bubbles meet",
+  },
+];
 
 export async function ChatPage(path: string) {
   return Layout({
@@ -342,53 +390,7 @@ export async function ChatPage(path: string) {
         <div class="code-block">${raw(await highlight(jumpCode))}</div>
       </div>
 
-      ${apiReference([
-        {
-          type: "Chat",
-          values: [".chat"],
-          description:
-            "The scrolling container. Holds a ul of bubbles and an optional jump button",
-        },
-        {
-          type: "Bubble",
-          values: [".bubble"],
-          description:
-            "On an li, or a div inside one. One message, with no background",
-        },
-        {
-          type: "Avatar",
-          values: [".avatar"],
-          description:
-            "First in an li. Shows who sent the bubbles, next to the last one",
-        },
-        {
-          type: "Sender",
-          values: [".me"],
-          description:
-            "On a bubble. Moves it to the other side and uses the primary color",
-        },
-        {
-          type: "Style",
-          values: [".secondary"],
-          description: "On a bubble. A gray background",
-        },
-        {
-          type: "Jump to latest",
-          values: [".jump"],
-          description:
-            "On a button last in .chat. Shows while there are newer messages below",
-        },
-        {
-          type: "Radius",
-          values: ["--ui-chat-radius"],
-          description: "Corner radius of a bubble",
-        },
-        {
-          type: "Tail",
-          values: ["--ui-chat-tail"],
-          description: "Corner radius where bubbles meet",
-        },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

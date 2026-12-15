@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -27,6 +27,12 @@ const sizes = [
   ["7xl", "4.5rem"],
   ["8xl", "6rem"],
   ["9xl", "8rem"],
+];
+
+export const api: ApiRow[] = [
+  { type: "Size", values: [".text-xs", ".text-sm", ".text-base", ".text-lg", ".text-xl", ".text-2xl", ".text-3xl", ".text-4xl", ".text-5xl", ".text-6xl", ".text-7xl", ".text-8xl", ".text-9xl"], description: "Sets font size and line height" },
+  { type: "Size from 600px", values: sizes.map(([size]) => `.md:text-${size}`), description: "Sets font size and line height when the viewport is 600px or wider" },
+  { type: "Size from 1200px", values: sizes.map(([size]) => `.lg:text-${size}`), description: "Sets font size and line height when the viewport is 1200px or wider" },
 ];
 
 export async function TextPage(path: string) {
@@ -138,11 +144,7 @@ ${sizes.map(([size, value]) => `  --ui-text-${size}: ${value};`).join("\n")}
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Size", values: [".text-xs", ".text-sm", ".text-base", ".text-lg", ".text-xl", ".text-2xl", ".text-3xl", ".text-4xl", ".text-5xl", ".text-6xl", ".text-7xl", ".text-8xl", ".text-9xl"], description: "Sets font size and line height" },
-        { type: "Size from 600px", values: sizes.map(([size]) => `.md:text-${size}`), description: "Sets font size and line height when the viewport is 600px or wider" },
-        { type: "Size from 1200px", values: sizes.map(([size]) => `.lg:text-${size}`), description: "Sets font size and line height when the viewport is 1200px or wider" },
-      ])}
+      ${apiReference(api)}
     `,
   });
 }

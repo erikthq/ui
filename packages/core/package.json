@@ -71,7 +71,11 @@
     "./tooltip.css": "./dist/components/tooltip.css",
     "./tree-view.css": "./dist/components/tree-view.css",
     "./window.css": "./dist/components/window.css",
-    "./elements": "./dist/elements.js"
+    "./elements": "./dist/elements.js",
+    "./behaviors": "./dist/behaviors.js",
+    "./agent": "./dist/agent.js",
+    "./check": "./dist/check.js",
+    "./manifest.json": "./dist/manifest.json"
   },
   "style": "./dist/ui.css",
   "bin": {

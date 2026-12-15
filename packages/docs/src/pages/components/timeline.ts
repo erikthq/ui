@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { Layout, url } from "../../layout";
 import { highlight } from "../../highlight";
 import { standaloneLink, titleActions } from "../../components/standalone";
-import { apiReference } from "../../components/api-reference";
+import { apiReference, type ApiRow } from "../../components/api-reference";
 
 const toc = [
   { id: "standalone", label: "Standalone" },
@@ -19,6 +19,16 @@ const events = [
   "Solve initial network problems",
   "Technical testing",
   "Network problems being solved",
+];
+
+export const api: ApiRow[] = [
+  { type: "Filled", values: ["[data-filled]"], description: "On the list or an item, fills the dot to mark it done" },
+  { type: "Loading", values: ["[aria-busy]"], description: "On an item, swaps the dot for a spinner" },
+  { type: "Color", values: ["--ui-timeline-color: var(--ui-primary)"], description: "Color of the dots" },
+  { type: "Dot size", values: ["--ui-timeline-dot: 0.75rem"], description: "Size of each dot" },
+  { type: "Ring", values: ["--ui-timeline-ring: 2px"], description: "Border width of each dot" },
+  { type: "Line", values: ["--ui-timeline-line: 1px"], description: "Width of the connecting line" },
+  { type: "Gap", values: ["--ui-timeline-gap: var(--ui-spacing-6)"], description: "Space between items" },
 ];
 
 export async function TimelinePage(path: string) {
@@ -258,15 +268,7 @@ export async function TimelinePage(path: string) {
         </div>
       </div>
 
-      ${apiReference([
-        { type: "Filled", values: ["[data-filled]"], description: "On the list or an item, fills the dot to mark it done" },
-        { type: "Loading", values: ["[aria-busy]"], description: "On an item, swaps the dot for a spinner" },
-        { type: "Color", values: ["--ui-timeline-color: var(--ui-primary)"], description: "Color of the dots" },
-        { type: "Dot size", values: ["--ui-timeline-dot: 0.75rem"], description: "Size of each dot" },
-        { type: "Ring", values: ["--ui-timeline-ring: 2px"], description: "Border width of each dot" },
-        { type: "Line", values: ["--ui-timeline-line: 1px"], description: "Width of the connecting line" },
-        { type: "Gap", values: ["--ui-timeline-gap: var(--ui-spacing-6)"], description: "Space between items" },
-      ])}
+      ${apiReference(api)}
 
       <script type="module">
         const demo = document.querySelector("#timeline-state");

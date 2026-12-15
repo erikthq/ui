@@ -65,52 +65,19 @@ function renderGroup({ type, heading }, results) {
   </li>`;
 }
 
+// Draws the list. behaviors.js does the rest: input has role="combobox" and
+// aria-controls="search-list", so the arrow keys, Enter and the mouse move one
+// highlight while focus stays in the input
 function show(results) {
   const hasResults = results.length > 0;
   list.hidden = !hasResults;
   empty.hidden = hasResults;
   if (hasResults)
     list.innerHTML = groups.map((g) => renderGroup(g, results)).join("");
-
-  options = [...list.querySelectorAll(".search-result")];
-  options.forEach((option, i) => (option.id = `search-result-${i}`));
-  setActive(0);
+  // The highlighted result was just replaced
+  input.removeAttribute("aria-activedescendant");
+  list.parentElement.scrollTop = 0;
 }
-
-// The highlighted result. Focus stays in the input, so typing still works,
-// and aria-activedescendant tells screen readers which result is highlighted.
-// -1 is the input itself, so the arrows go from the top result back to it
-let options = [];
-let active = -1;
-
-function setActive(i, scroll = true) {
-  options[active]?.setAttribute("aria-selected", "false");
-  const steps = options.length + 1;
-  active = ((((i + 1) % steps) + steps) % steps) - 1;
-  const option = options[active];
-  if (!option) {
-    if (scroll) list.parentElement.scrollTop = 0;
-    return input.removeAttribute("aria-activedescendant");
-  }
-
-  option.setAttribute("aria-selected", "true");
-  input.setAttribute("aria-activedescendant", option.id);
-  if (scroll) option.scrollIntoView({ block: "nearest" });
-}
-
-input.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowDown") setActive(active + 1);
-  else if (e.key === "ArrowUp") setActive(active - 1);
-  else if (e.key === "Enter" && options[active]) options[active].click();
-  else return;
-  e.preventDefault();
-});
-
-// The mouse moves the same highlight, so hover and keys never show two results
-list.addEventListener("mousemove", (e) => {
-  const i = options.indexOf(e.target.closest(".search-result"));
-  if (i !== -1 && i !== active) setActive(i, false);
-});
 
 function renderAll() {
   show(items);
